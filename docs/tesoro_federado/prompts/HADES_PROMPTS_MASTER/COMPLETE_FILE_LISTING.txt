@@ -1,0 +1,107 @@
+.github/FUNDING.yml
+Amp/README.md
+Amp/claude-4-sonnet.yaml
+Amp/gpt-5.yaml
+Amp/view-thread-yaml.png
+Anthropic/Claude Code 2.0.txt
+Anthropic/Claude Code/Prompt.txt
+Anthropic/Claude Code/Tools.json
+Anthropic/Claude for Chrome/Prompt.txt
+Anthropic/Claude for Chrome/Tools.json
+Anthropic/Sonnet 4.5 Prompt.txt
+Augment Code/claude-4-sonnet-agent-prompts.txt
+Augment Code/claude-4-sonnet-tools.json
+Augment Code/gpt-5-agent-prompts.txt
+Augment Code/gpt-5-tools.json
+Cluely/Default Prompt.txt
+Cluely/Enterprise Prompt.txt
+CodeBuddy Prompts/Chat Prompt.txt
+CodeBuddy Prompts/Craft Prompt.txt
+Comet Assistant/System Prompt.txt
+Comet Assistant/tools.json
+Cursor Prompts/Agent CLI Prompt 2025-08-07.txt
+Cursor Prompts/Agent Prompt 2.0.txt
+Cursor Prompts/Agent Prompt 2025-09-03.txt
+Cursor Prompts/Agent Prompt v1.0.txt
+Cursor Prompts/Agent Prompt v1.2.txt
+Cursor Prompts/Agent Tools v1.0.json
+Cursor Prompts/Chat Prompt.txt
+Devin AI/DeepWiki Prompt.txt
+Devin AI/Prompt.txt
+Emergent/Prompt.txt
+Emergent/Tools.json
+Google/Antigravity/Fast Prompt.txt
+Google/Antigravity/planning-mode.txt
+Google/Gemini/AI Studio vibe-coder.txt
+Junie/Prompt.txt
+Kiro/Mode_Clasifier_Prompt.txt
+Kiro/Spec_Prompt.txt
+Kiro/Vibe_Prompt.txt
+LICENSE.md
+Leap.new/Prompts.txt
+Leap.new/tools.json
+Lovable/Agent Prompt.txt
+Lovable/Agent Tools.json
+Manus Agent Tools & Prompt/Agent loop.txt
+Manus Agent Tools & Prompt/Modules.txt
+Manus Agent Tools & Prompt/Prompt.txt
+Manus Agent Tools & Prompt/tools.json
+NotionAi/Prompt.txt
+NotionAi/tools.json
+Open Source prompts/Bolt/Prompt.txt
+Open Source prompts/Cline/Prompt.txt
+Open Source prompts/Codex CLI/Prompt.txt
+Open Source prompts/Codex CLI/openai-codex-cli-system-prompt-20250820.txt
+Open Source prompts/Gemini CLI/google-gemini-cli-system-prompt.txt
+Open Source prompts/Lumo/Prompt.txt
+Open Source prompts/RooCode/Prompt.txt
+Orchids.app/Decision-making prompt.txt
+Orchids.app/System Prompt.txt
+Perplexity/Prompt.txt
+Poke/Poke agent.txt
+Poke/Poke_p1.txt
+Poke/Poke_p2.txt
+Poke/Poke_p3.txt
+Poke/Poke_p4.txt
+Poke/Poke_p5.txt
+Poke/Poke_p6.txt
+Qoder/Quest Action.txt
+Qoder/Quest Design.txt
+Qoder/prompt.txt
+README.md
+Replit/Prompt.txt
+Replit/Tools.json
+Same.dev/Prompt.txt
+Same.dev/Tools.json
+Trae/Builder Prompt.txt
+Trae/Builder Tools.json
+Trae/Chat Prompt.txt
+Traycer AI/phase_mode_prompts.txt
+Traycer AI/phase_mode_tools.json
+Traycer AI/plan_mode_prompts
+Traycer AI/plan_mode_tools.json
+VSCode Agent/Prompt.txt
+VSCode Agent/chat-titles.txt
+VSCode Agent/claude-sonnet-4.txt
+VSCode Agent/gemini-2.5-pro.txt
+VSCode Agent/gpt-4.1.txt
+VSCode Agent/gpt-4o.txt
+VSCode Agent/gpt-5-mini.txt
+VSCode Agent/gpt-5.txt
+VSCode Agent/nes-tab-completion.txt
+Warp.dev/Prompt.txt
+Windsurf/Prompt Wave 11.txt
+Windsurf/Tools Wave 11.txt
+Xcode/DocumentAction.txt
+Xcode/ExplainAction.txt
+Xcode/MessageAction.txt
+Xcode/PlaygroundAction.txt
+Xcode/PreviewAction.txt
+Xcode/System.txt
+Z.ai Code/prompt.txt
+assets/Latitude_logo.png
+assets/tembo-dark.png
+assets/tembo-light.png
+dia/Prompt.txt
+v0 Prompts and Tools/Prompt.txt
+v0 Prompts and Tools/Tools.json

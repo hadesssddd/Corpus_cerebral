@@ -1,0 +1,139 @@
+=== TUNEL AUDIT (2026-12-19T00:13:47Z) ===
+DECISION: DORMIR hasta implementar WireGuard P2P o auth HMAC verificada.
+
+--- /data/data/com.termux/files/home/tunel_hades.sh ---
+16:pkill -f "cloudflared tunnel" 2>/dev/null || true
+17:pkill -f "mcp_termux_server.py" 2>/dev/null || true
+19:rm -f "$HOME/cloudflared.log" "$HOME/mcp_output.log"
+24:for cmd in python3 pip curl openssl cloudflared jq lsof termux-wake-lock; do
+34:    pkg install -y -q python python-pip curl openssl cloudflared binutils jq libjpeg-turbo freetype termux-api lsof || true
+56:    curl -fsSL -o "$TTF_F" "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/ttf/DejaVuSans.ttf"
+84:cat > "$HOME/mcp_termux_server.py" << "EOF_PY2"
+134:    uvicorn.run("mcp_termux_server:app", host="127.0.0.1", port=8000, access_log=False)
+136:chmod +x "$HOME/mcp_termux_server.py"
+147:    python3 -u "$HOME/mcp_termux_server.py" >> "$L" 2>&1
+157:    if curl -s http://127.0.0.1:8000/healthz >/dev/null 2>&1; then
+163:if ! curl -s http://127.0.0.1:8000/healthz >/dev/null 2>&1; then
+170:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > "$HOME/cloudflared.log" 2>&1 &
+174:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" "$HOME/cloudflared.log" 2>/dev/null | tail -1 || true)
+182:    echo "🚨 [FATAL] Cloudflared no generó URL. Revisa: cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel2.sh ---
+18:pkill -f "cloudflared" 2>/dev/null || true
+19:pkill -f "mcp_termux_server.py" 2>/dev/null || true
+21:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null || true
+22:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh ~/downloads/hades_pdf_gen_core.py ~/downloads/hades_pdf_generator.sh 2>/dev/null || true
+26:for cmd in python curl openssl cloudflared jq lsof; do
+33:    pkg install -y python python-pip curl openssl cloudflared binutils jq libjpeg-turbo freetype termux-api lsof >/dev/null 2>&1 || true
+54:    curl -fsSL -o "$TTF_TARGET.tmp" "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/ttf/DejaVuSans.ttf"
+107:cat << "EOF_PYTHON2" > "$HOME/mcp_termux_server.py"
+160:    uvicorn.run("mcp_termux_server:app", host="127.0.0.1", port=8000, log_level="critical")
+162:chmod +x ~/mcp_termux_server.py
+163:python -m py_compile ~/mcp_termux_server.py || { echo "🚨 Error de sintaxis Python. Abortando."; exit 1; }
+177:    python -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+186:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+198:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+201:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+206:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"; exit 1;
+--- /data/data/com.termux/files/home/tunel3.sh ---
+19:pkill -x "cloudflared" 2>/dev/null
+20:pkill -f "python.*mcp_termux_server.py" 2>/dev/null
+24:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null
+25:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh ~/downloads/hades_pdf_gen_core.py ~/downloads/hades_pdf_generator.sh 2>/dev/null
+29:for cmd in python curl openssl cloudflared jq lsof; do
+36:    pkg install -y python python-pip curl openssl cloudflared binutils jq libjpeg-turbo freetype termux-api lsof >/dev/null 2>&1 || true
+56:    curl -fsSL -o "$TTF_TARGET.tmp" "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/ttf/DejaVuSans.ttf"
+112:cat << "EOF_PYTHON2" > "$HOME/mcp_termux_server.py"
+168:    uvicorn.run("mcp_termux_server:app", host="127.0.0.1", port=8000, log_level="critical")
+170:chmod +x ~/mcp_termux_server.py
+171:python -m py_compile ~/mcp_termux_server.py
+189:    python -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+198:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+210:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+213:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+218:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel4.sh ---
+19:pkill -x "cloudflared" 2>/dev/null
+20:pkill -f "python.*mcp_termux_server.py" 2>/dev/null
+24:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null
+25:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh ~/downloads/hades_pdf_gen_core.py ~/downloads/hades_pdf_generator.sh 2>/dev/null
+29:for cmd in python curl openssl cloudflared jq lsof; do
+37:    pkg install -y python python-pip curl openssl cloudflared binutils jq libjpeg-turbo freetype termux-api lsof >/dev/null 2>&1 || true
+77:    curl -fsSL -o "$TTF_TARGET.tmp" "https://raw.githubusercontent.com/dejavu-fonts/dejavu-fonts/master/ttf/DejaVuSans.ttf"
+133:cat << "EOF_PYTHON2" > "$HOME/mcp_termux_server.py"
+189:    uvicorn.run("mcp_termux_server:app", host="127.0.0.1", port=8000, log_level="critical")
+191:chmod +x ~/mcp_termux_server.py
+192:python -m py_compile ~/mcp_termux_server.py
+210:    python -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+219:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+231:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+234:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+239:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel5.sh ---
+18:pkill -x "cloudflared" 2>/dev/null
+19:pkill -f "python.*mcp_termux_server.py" 2>/dev/null
+23:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null
+24:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh 2>/dev/null
+28:for cmd in python curl openssl cloudflared; do
+35:    pkg install -y python curl openssl cloudflared >/dev/null 2>&1 || true
+54:cat << "EOF_PURE_PYTHON" > "$HOME/mcp_termux_server.py"
+219:chmod +x ~/mcp_termux_server.py
+228:    python -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+237:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+249:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+252:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+257:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel6.sh ---
+18:pkill -x "cloudflared" 2>/dev/null
+19:pkill -f "python.*mcp_termux_server.py" 2>/dev/null
+23:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null
+24:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh 2>/dev/null
+28:for cmd in python curl openssl cloudflared; do
+35:    pkg install -y python curl openssl cloudflared >/dev/null 2>&1 || true
+54:cat << "EOF_PURE_PYTHON" > "$HOME/mcp_termux_server.py"
+223:chmod +x ~/mcp_termux_server.py
+226:python -m py_compile ~/mcp_termux_server.py
+240:    if ! python -m py_compile "\$HOME/mcp_termux_server.py" >/dev/null 2>&1; then
+245:    python -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+256:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+273:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+276:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+281:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel7.sh ---
+18:pkill -x "cloudflared" 2>/dev/null
+19:pkill -f "python.*mcp_termux_server.py" 2>/dev/null
+23:rm -f ~/cloudflared.log ~/mcp_output.log ~/mcp_lazarus.log 2>/dev/null
+24:rm -f ~/mcp_termux_server.py ~/mcp_lazarus.sh 2>/dev/null
+28:for cmd in python3 curl openssl cloudflared; do
+35:    pkg install -y python curl openssl cloudflared >/dev/null 2>&1 || true
+54:cat << "EOF_PURE_PYTHON" > "$HOME/mcp_termux_server.py"
+221:chmod +x ~/mcp_termux_server.py
+223:python3 -m py_compile ~/mcp_termux_server.py
+235:    python3 -B "\$HOME/mcp_termux_server.py" >> "\$HOME/mcp_output.log" 2>&1
+245:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+261:        timeout 3 python3 ~/mcp_termux_server.py
+268:nohup cloudflared tunnel --url http://127.0.0.1:8000 </dev/null > ~/cloudflared.log 2>&1 &
+271:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+276:    echo "🚨 ERROR TERMINAL: Cloudflared no generó URL. Revisa memoria RAM o cat ~/cloudflared.log"
+--- /data/data/com.termux/files/home/tunel8.sh ---
+13:pkill -f "cloudflared" 2>/dev/null
+14:pkill -f "mcp_termux_server.py" 2>/dev/null
+16:rm -f ~/mcp_output.log ~/cloudflared.log ~/mcp_termux_server.py
+31:if ! command -v cloudflared >/dev/null 2>&1; then
+33:    pkg install -y cloudflared >/dev/null 2>&1 || true
+49:cat << 'EOF_PYTHON' > "$HOME/mcp_termux_server.py"
+218: $PYTHON_BIN -m py_compile ~/mcp_termux_server.py
+226:nohup $PYTHON_BIN -B ~/mcp_termux_server.py > ~/mcp_output.log 2>&1 &
+231:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then
+251:nohup cloudflared tunnel --url http://127.0.0.1:8000 > ~/cloudflared.log 2>&1 &
+254:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)
+--- /data/data/com.termux/files/home/tunel9.sh ---
+15:pkill -f "cloudflared" 2>/dev/null
+16:pkill -f "mcp_termux_server.py" 2>/dev/null
+18:rm -f ~/mcp_output.log ~/cloudflared.log ~/mcp_termux_server.py
+30:if ! command -v cloudflared >/dev/null 2>&1; then pkg install -y cloudflared >/dev/null 2>&1 || true; fi
+44:cat << 'EOF_PYTHON' > "$HOME/mcp_termux_server.py"
+181:$PYTHON_BIN -m py_compile ~/mcp_termux_server.py
+186:nohup $PYTHON_BIN -B ~/mcp_termux_server.py > ~/mcp_output.log 2>&1 &
+191:    if curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/healthz 2>/dev/null | grep -q 200; then HEALTH_OK=true; break; fi
+198:nohup cloudflared tunnel --url http://127.0.0.1:8000 > ~/cloudflared.log 2>&1 &
+201:    URL=$(grep -oE "https://[a-zA-Z0-9.-]+\.trycloudflare\.com" ~/cloudflared.log | tail -1 || true)

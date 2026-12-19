@@ -1,0 +1,50 @@
+=== HEAD apex_corpus.sh ===
+#!/data/data/com.termux/files/usr/bin/bash
+# apex_corpus.sh 2.2.1 - Nucleo APEX endurecido (extraccion, scoring IDF, replica, protocolo).
+set -Eeuo pipefail
+export LC_ALL=C
+IFS=$'\n\t'
+umask 077
+
+# --- Configuracion acotada por entorno ---
+MAX_FILE_BYTES=${APEX_MAX_FILE_BYTES:-8388608}          # 8 MiB por archivo fuente
+MAX_DOCX_XML_BYTES=${APEX_MAX_DOCX_XML_BYTES:-16777216} # 16 MiB descomprimido (anti Zip-Bomb)
+MAX_LLM_RESP_BYTES=${APEX_MAX_LLM_RESP_BYTES:-2097152}  # 2 MiB respuesta LLM (anti chunked DoS)
+MAX_UNIT_CHARS=${APEX_MAX_UNIT_CHARS:-1400}
+TOPN=${APEX_TOP:-12}
+KEEP_PER_DOC=${APEX_KEEP:-240}
+MIN_SCORE=${APEX_MIN_SCORE:-0}
+DEDUP_JACCARD=${APEX_DEDUP_JACCARD:-0.78}
+INCREMENTAL=0
+CMD_TIMEOUT=${APEX_TIMEOUT:-120}
+SELFPATH=$(realpath -m -- "$0")
+
+# --- Utilidades ---
+die()  { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+warn() { printf '[apex:warn] %s\n' "$*" >&2; }
+note() { printf '[apex] %s\n' "$*" >&2; }
+need() { command -v -- "$1" >/dev/null 2>&1 || die "dependencia ausente: $1 (pkg install -y $1)"; }
+
+is_uint() { [[ $1 =~ ^[0-9]+$ ]]; }
+is_num()  { [[ $1 =~ ^[0-9]+(\.[0-9]+)?$ ]]; }
+
+is_safe_rel() {
+
+=== CLI probe (--help) ===
+apex_corpus.sh <comando> [--root DIR] [--top N] [--incremental]
+  run      scan + extract + rank + report + verify
+  scan     inventario con hash SHA-256
+  extract  normalizacion a texto + flat ASCII
+  rank     IDF en pasada unica + scoring + dedup Jaccard
+  report   reportes por documento + evidencia.jsonl + indice
+  verify   integridad SHA-256, esquema JSONL y paridad de conteos
+  bench    tiempo y RSS pico del arbol de procesos (propaga rc)
+  llm      sintesis opcional (https://, anti-SSRF, anti-chunked DoS)
+
+Variables:
+  APEX_MAX_FILE_BYTES (8388608)   APEX_MAX_DOCX_XML_BYTES (16777216)
+  APEX_MAX_LLM_RESP_BYTES (2097152)
+  APEX_MAX_UNIT_CHARS (1400)      APEX_TOP (12)
+  APEX_MIN_SCORE (0)              APEX_DEDUP_JACCARD (0.78)
+  APEX_TIMEOUT (120)              APEX_LLM_ALLOW_LOCAL (0)
+  APEX_LLM_KEY_FILE               APEX_LLM_ALLOW_HOSTS

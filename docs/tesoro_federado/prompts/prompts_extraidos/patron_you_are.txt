@@ -1,0 +1,200 @@
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:## Overview
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:All ACE-Step launch scripts check for updates on startup by default. The update check is a lightweight inline operation that runs before the application starts, ensuring you are always notified about new versions without any manual setup.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:- **Default behavior**: Update checking is enabled (`CHECK_UPDATE=true`) in every launch script.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:- **Platforms supported**: Windows, Linux, and macOS.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:- **Graceful failures**: If git is not installed, the network is unreachable, or the project is not a git repository, the check is silently skipped and the application starts normally.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/.claude/skills/acestep-docs/guides/UPDATE_AND_BACKUP.md:- **User control**: You can disable the check at any time by setting `CHECK_UPDATE=false`.
+--
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:    if "!REMOTE_COMMIT!"=="" (
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo   [Error] Could not find remote main branch either.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo   Please ensure you are connected to the correct repository.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo.
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo ========================================
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo Press any key to close...
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        echo ========================================
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/check_update.bat:        pause >nul
+--
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "think": true,
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "caption": "A powerful female pop anthem with punchy drums, bright synth hooks, and confident belting vocals. The production features modern pop production techniques, catchy melodic hooks, and an empowering message of self-love and independence.",
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "lyrics": "[Intro]\n\n[Verse 1]\nUsed to dim my light for you\nBend and break to make it through\nBut I found my voice again\nThis is where my story begins\n\n[Pre-Chorus]\nNo more playing small\nI'm ready to stand tall\n\n[Chorus]\nI'm a queen in my own right\nWatch me shine so bright\nDon't need your crown\nI built my own\nI'm a queen in my own right\n\n[Verse 2]\nEvery scar made me strong\nKnew my worth all along\nNow I walk with my head high\nTouch the clouds in the sky\n\n[Pre-Chorus]\nNo more playing small\nI'm ready to stand tall\n\n[Chorus]\nI'm a queen in my own right\nWatch me shine so bright\nDon't need your crown\nI built my own\nI'm a queen in my own right\n\n[Bridge]\nTo every girl who feels unseen\nYou're already a queen\nBelieve in who you are\nYou're gonna go far\n\n[Final Chorus]\nI'm a queen in my own right\nWatch me shine so bright\nI'm a queen in my own right\n\n[Outro]\nYeah, I'm a queen",
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "bpm": 112,
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "duration": 205,
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "keyscale": "C major",
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "language": "en",
+/data/data/com.termux/files/home/AI_REPO/ACE-Step-1.5-main/ACE-Step-1.5-main/examples/text2music/example_68.json:    "timesignature": "4"
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        Before submitting a **Bug Report**, please ensure the following:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        - **1:** You are running the latest version of ComfyUI.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        - **2:** You have your ComfyUI logs and relevant workflow on hand and will post them in this bug report.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        - **3:** You confirmed that the bug is not caused by a custom node. You can disable all custom nodes by passing
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        `--disable-all-custom-nodes` command line argument. If you have custom node try updating them to the latest version.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        - **4:** This is an actual bug in ComfyUI, not just a support question. A bug is when you can specify exact
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/bug-report.yml:        steps to replicate what went wrong and others will be able to repeat your steps and see the same issue happen.
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:                Before submitting a **Feature Request**, please ensure the following:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:                **1:** You are running the latest version of ComfyUI.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:                **2:** You have looked to make sure there is not already a feature that does what you need, and there is not already a Feature Request listed for the same idea.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:                **3:** This is something that makes sense to add to ComfyUI Core, and wouldn't make more sense as a custom node.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:                If unsure, ask on the [ComfyUI Matrix Space](https://app.element.io/#/room/%23comfyui_space%3Amatrix.org) or the [Comfy Org Discord](https://discord.gg/comfyorg) first.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/feature-request.yml:    - type: textarea
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:            Before submitting a **User Report** issue, please ensure the following:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:            **1:** You are running the latest version of ComfyUI.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:            **2:** You have made an effort to find public answers to your question before asking here. In other words, you googled it first, and scrolled through recent help topics.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:                If unsure, ask on the [ComfyUI Matrix Space](https://app.element.io/#/room/%23comfyui_space%3Amatrix.org) or the [Comfy Org Discord](https://discord.gg/comfyorg) first.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:    - type: checkboxes
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/.github/ISSUE_TEMPLATE/user-support.yml:      id: custom-nodes-test
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:  9. Acceptance Not Required for Having Copies.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:  You are not required to accept this License in order to receive or
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:run a copy of the Program.  Ancillary propagation of a covered work
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:occurring solely as a consequence of using peer-to-peer transmission
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:to receive a copy likewise does not require acceptance.  However,
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:nothing other than this License grants you permission to propagate or
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:modify any covered work.  These actions infringe copyright if you do
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:  Each time you convey a covered work, the recipient automatically
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:receives a license from the original licensors, to run, modify and
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:propagate that work, subject to this License.  You are not responsible
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:for enforcing compliance by third parties with this License.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:  An "entity transaction" is a transaction transferring control of an
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:organization, or substantially all assets of one, or subdividing an
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:organization, or merging organizations.  If propagation of a covered
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:conditioned on the non-exercise of one or more of the rights that are
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:specifically granted under this License.  You may not convey a covered
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:work if you are a party to an arrangement with a third party that is
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:in the business of distributing software, under which you make payment
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:to the third party based on the extent of your activity of conveying
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:the work, and under which the third party grants, to any of the
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:parties who would receive the covered work from you, a discriminatory
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:patent license (a) in connection with copies of the covered work
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:    <program>  Copyright (C) <year>  <name of author>
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:    This program comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:    This is free software, and you are welcome to redistribute it
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:    under certain conditions; type `show c' for details.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:The hypothetical commands `show w' and `show c' should show the appropriate
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:parts of the General Public License.  Of course, your program's commands
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/LICENSE:might be different; for a GUI interface, you would use an "about box".
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:    def forward(self, x, pos = None, seq_start_pos = None):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:        seq_len, device = x.shape[1], x.device
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:        assert seq_len <= self.max_seq_len, f'you are passing in a sequence length of {seq_len} but your absolute positional embedding has a max sequence length of {self.max_seq_len}'
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:        if pos is None:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:            pos = torch.arange(seq_len, device = device)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ldm/audio/dit.py:        if seq_start_pos is not None:
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:    def patch_model(self, device_to=None, lowvram_model_memory=0, load_weights=True, force_patch_weights=False):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        #This isn't used by the core at all and can only be to load a model out of
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        #the control of proper model_managment. If you are a custom node author reading
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        #this, the correct pattern is to call load_models_gpu() to get a proper
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        #managed load of your model.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        assert not load_weights
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:        return super().patch_model(load_weights=load_weights, force_patch_weights=force_patch_weights)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/model_patcher.py:
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:def cast_bias_weight(s, input=None, dtype=None, device=None, bias_dtype=None, offloadable=False, compute_dtype=None):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:    # NOTE: offloadable=False is a a legacy and if you are a custom node author reading this please pass
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:    # offloadable=True and call uncast_bias_weight() after your last usage of the weight/bias. This
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:    # will add async-offload support to your cast and improve performance.
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:    if input is not None:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:        if dtype is None:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/ops.py:            if isinstance(input, QuantizedTensor):
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:corpor ate
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:ment orship</w>
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:you are
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:sing er
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:shi va
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:ru ne
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:ing er
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/sd1_tokenizer/merges.txt:ri um</w>
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:    def __init__(self, embedding_directory=None, tokenizer_data={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:        super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data, name="mistral3_24b", tokenizer=Mistral3Tokenizer)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:        self.llama_template = '[SYSTEM_PROMPT]You are an AI that reasons about image descriptions. You give structured responses focusing on object relationships, object\nattribution and actions without speculation.[/SYSTEM_PROMPT][INST]{}[/INST]'
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:    def tokenize_with_weights(self, text, return_word_ids=False, llama_template=None, **kwargs):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:        if llama_template is None:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:            llama_text = self.llama_template.format(text)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/flux.py:        else:
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:    def __init__(self, embedding_directory=None, tokenizer_data={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:        super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:        self.llama_template = "<|im_start|>system\nYou are a helpful assistant. Describe the video by detailing the following aspects:\n1. The main content and theme of the video.\n2. The color, shape, size, texture, quantity, text, and spatial relationships of the objects.\n3. Actions, events, behaviors temporal relationships, physical movement changes of the objects.\n4. background environment, light, style and atmosphere.\n5. camera angles, movements, and transitions used in the video.<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n<|im_start|>assistant\n"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:    def tokenize_with_weights(self, text:str, return_word_ids=False, **kwargs):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:        return super().tokenize_with_weights(text, return_word_ids, prevent_empty_text=True, **kwargs)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/hunyuan_video.py:class HunyuanVideoClipModel(torch.nn.Module):
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:    def __init__(self, embedding_directory=None, tokenizer_data={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        self.llama_template = "<|im_start|>system\nYou are a prompt engineer. Describe the video in detail.\nDescribe how the camera moves or shakes, describe the zoom and view angle, whether it follows the objects.\nDescribe the location of the video, main characters or objects and their action.\nDescribe the dynamism of the video and presented actions.\nName the visual style of the video: whether it is a professional footage, user generated content, some kind of animation, video game or screen content.\nDescribe the visual effects, postprocessing and transitions if they are presented in the video.\nPay attention to the order of key actions shown in the scene.<|im_end|>\n<|im_start|>user\n{}<|im_end|>"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        self.clip_l = sd1_clip.SDTokenizer(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:    def tokenize_with_weights(self, text:str, return_word_ids=False, **kwargs):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        out = super().tokenize_with_weights(text, return_word_ids, **kwargs)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        out["l"] = self.clip_l.tokenize_with_weights(text, return_word_ids, **kwargs)
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:    def __init__(self, embedding_directory=None, tokenizer_data={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        self.llama_template = "<|im_start|>system\nYou are a promt engineer. Describe the image by detailing the color, shape, size, texture, quantity, text, spatial relationships of the objects and background:<|im_end|>\n<|im_start|>user\n{}<|im_end|>"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:class Qwen25_7BVLIModel(sd1_clip.SDClipModel):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:    def __init__(self, device="cpu", layer="hidden", layer_idx=-1, dtype=None, attention_mask=True, model_options={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/kandinsky5.py:        llama_quantization_metadata = model_options.get("llama_quantization_metadata", None)
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:    def __init__(self, embedding_directory=None, tokenizer_data={}):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:        super().__init__(embedding_directory=embedding_directory, tokenizer_data=tokenizer_data, name="qwen25_3b", tokenizer=Qwen25_3BTokenizer)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:        self.llama_template = '<|im_start|>system\nYou are a helpful assistant that generates high-quality images based on user instructions.<|im_end|>\n<|im_start|>user\n{}<|im_end|>\n'
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:    def tokenize_with_weights(self, text, return_word_ids=False, llama_template=None,**kwargs):
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:        if llama_template is None:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:            llama_text = self.llama_template.format(text)
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/omnigen2.py:        else:
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  ],
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "bos_token": null,
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "clean_up_tokenization_spaces": false,
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "eos_token": "<|im_end|>",
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "errors": "replace",
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "extra_special_tokens": {},
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/text_encoders/qwen25_tokenizer/tokenizer_config.json:  "model_max_length": 131072,
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:    logging.info("Checkpoint files will always be loaded safely.")
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:else:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:    logging.warning("Warning, you are using an old pytorch version and some ckpt/pt files might be loaded unsafely. Upgrading to 2.4 or above is recommended as older versions of pytorch are no longer supported.")
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:# Current as of safetensors 0.7.0
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:_TYPES = {
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:    "F64": torch.float64,
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy/utils.py:    "F32": torch.float32,
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:GEMINI_MAX_INPUT_FILE_SIZE = 20 * 1024 * 1024  # 20 MB
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:GEMINI_IMAGE_SYS_PROMPT = (
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "You are an expert image-generation engine. You must ALWAYS produce an image.\n"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "Interpret all user input—regardless of "
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "format, intent, or abstraction—as literal visual directives for image composition.\n"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "If a prompt is conversational or lacks specific visual details, "
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "you must creatively invent a concrete visual scenario that depicts the concept.\n"
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:    "Prioritize generating the visual representation above any text, formatting, or conversational requests."
+--
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:            )
+/data/data/com.termux/files/home/AI_REPO/ComfyUI-master/ComfyUI-master/comfy_api_nodes/nodes_gemini.py:        raise ValueError(

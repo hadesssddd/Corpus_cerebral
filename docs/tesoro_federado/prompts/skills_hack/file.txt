@@ -1,0 +1,17 @@
+skills/
+├── core/
+│   ├── HackerCore.js          # Núcleo del sistema (gestión de sesiones, proxies, encryption)
+│   ├── ExploitManager.js      # Base de datos de exploits (CVE, RCE, LPE, etc.)
+│   ├── EvasionSystem.js       # Anti-forense, anti-sandbox, anti-AV
+│   └── PayloadFactory.js      # Generador de payloads personalizados (shellcode, webshells, etc.)
+├── exploits/
+│   ├── network/               # Exploits de red (MITM, ARP spoofing, DNS hijacking)
+│   ├── web/                   # XSS, RCE, SQLi, SSRF, deserialización
+│   ├── windows/               # EoP, LPE, kernel exploits (ZeroLogon, PrintNightmare)
+│   ├── linux/                 # Privilege escalation (DirtyCow, CVE-2021-4034)
+│   └── cloud/                 # AWS/GCP/Azure misconfigurations (IAM brute-force, S3 bucket hijacking)
+├── post_exploitation/
+│   ├── LateralMovement.js     # Pass-the-Hash, Kerberoasting, Golden Ticket
+│   ├── DataExfiltration.js    # DNS tunneling, HTTP smuggling, ICMP exfil
+│   └── Persistence.js         # Backdoors (cron, WMI, scheduled tasks)
+└── index.js                   # Punto de entrada (inicializa el hacker)

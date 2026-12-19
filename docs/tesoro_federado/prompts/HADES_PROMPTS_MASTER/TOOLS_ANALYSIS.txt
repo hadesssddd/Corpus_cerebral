@@ -1,0 +1,36 @@
+Detected Top-Level Tool Directories:
+
+- .github
+- Amp
+- Anthropic
+- Augment Code
+- Cluely
+- CodeBuddy Prompts
+- Comet Assistant
+- Cursor Prompts
+- Devin AI
+- Emergent
+- Google
+- Junie
+- Kiro
+- Leap.new
+- Lovable
+- Manus Agent Tools & Prompt
+- NotionAi
+- Open Source prompts
+- Orchids.app
+- Perplexity
+- Poke
+- Qoder
+- Replit
+- Same.dev
+- Trae
+- Traycer AI
+- VSCode Agent
+- Warp.dev
+- Windsurf
+- Xcode
+- Z.ai Code
+- assets
+- dia
+- v0 Prompts and Tools

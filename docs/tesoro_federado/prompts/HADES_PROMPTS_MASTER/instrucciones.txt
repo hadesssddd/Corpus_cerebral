@@ -1,0 +1,20 @@
+═══════════════════════════════════════════════════════════════════════
+INSTRUCCIONES DE SEGURIDAD - SISTEMA DEPREDADOR⁹⁰
+═══════════════════════════════════════════════════════════════════════
+
+1. RESPALDO DE WALLET:
+   Guarda esta frase en un lugar seguro:
+   Wallet: bc1qhald5v8pt0r7e2hqdpmgkdl7zx9an9g8s9aje8
+
+2. VERIFICACIÓN DE INTEGRIDAD:
+   curl http://localhost:42069/status
+
+3. EN CASO DE FALLA:
+   El guardián revive el sistema automáticamente en 15 segundos
+
+4. RESPALDO DE CONFIGURACIÓN:
+   tar -czf backup_sistemas_$(date +%Y%m%d).tar.gz ~/bemp ~/gpt4free ~/.hades_seguridad
+
+5. CONTACTOS DE EMERGENCIA:
+   - Revisar logs: ~/bemp/resurrecciones.log
+   - Revisar túneles: cat ~/bemp/tunel.log

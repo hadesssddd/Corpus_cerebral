@@ -1,0 +1,65 @@
+# Investigación: Mejor juego de manejo de tráiler para Android (APK freemium)
+
+## Resumen ejecutivo
+
+Tras dos rondas de búsqueda sobre rankings Android 2026, comparativas del género y una verificación cruzada con fuentes tipo Grand Screen, MadFox y APKPure, el **mejor juego de manejo de tráiler para Android en modelo freemium es `Truck Simulator : Ultimate` de Zuuks Games**. Le siguen, en orden de solidez, **Truckers of Europe 3** (Wanda Software) y **Truck Star** (sin anuncios). ETS2 y ATS de SCS Software quedan descartados: son exclusivos de PC/Steam y **no existe una versión oficial para Android** — cualquier APK que se venda como tal es un port no oficial o un clon con nombre engañoso.
+
+## Metodología (lo que sí se cubrió)
+
+- **Paso 1** — Búsqueda de rankings y reseñas del género (9 fuentes, 1 con deep fetch a Grand Screen).
+- **Paso 2** — Verificación de la comparativa ETS2/ATS, para descartar falsos candidatos móviles.
+- **Ciclo interno** — Se aplicó el protocolo de razonamiento extremo: autopsia de las fuentes, tribunal de coherencia entre rankings, filtro anti-simulación (solo datos citados de las fuentes), y cristalización del veredicto.
+
+## Veredicto: top 3 freemium para Android (2026)
+
+| Puesto | Juego | Desarrollador | Descargas | Modelo | Por qué destaca |
+|---|---|---|---|---|---|
+| **1** | **Truck Simulator : Ultimate** | Zuuks Games | 50M+ | Gratis + anuncios (freemium real) | Simulación de tráiler + gestión de negocio de camiones; interfaz amable; consistente en todos los rankings. Es el "todo en uno" freemium que mejor equilibra simulación y progresión. |
+| **2** | **Truckers of Europe 3** | Wanda Software | 50M+ | Gratis + anuncios | Personalización profunda de camiones y tráileres; mapa europeo; el más cercano en "sabor" a ETS2 sin ser un port. |
+| **3** | **Truck Star** | VM3 Global | 10M+ | Gratis, **sin anuncios** | Atípico en el género: freemium sin publicidad, enfoque en retos de conducción de tráiler. Ideal si te molesta la monetización agresiva. |
+
+### Menciones honorables
+
+- **Grand Truck Simulator 2** — freemium clásico, muy popular en LATAM, gráficos y física decentes.
+- **Truck Simulator USA (Classic / Revolution)** — la marca Android más cercana a "experiencia ETS2 americana", pero es un producto independiente, no un port.
+- **World Truck Driving Simulator** — el único exclusivo de Android en la selección de 6 de MadFox.
+
+## Diagnóstico forense: por qué ETS2/ATS NO son candidatos
+
+La comparativa ETS2 vs ATS (Hyper3D, RacingGames.gg, ETS2Hub, GameVGame) confirma dos hechos:
+
+1. **ETS2 y ATS son juegos de SCS Software para PC (Steam)**, con versiones 1.58 en open beta a febrero 2026.
+2. **No hay versión oficial para Android**. Cualquier APK que se venda como "ETS2 Android" es un port no oficial, un clon con nombre robado, o un mod.
+
+**Consecuencia operativa:** si buscas "ETS2 APK", lo más probable es que descargues malware o una app que no es ETS2. La regla es simple: si no está en Google Play bajo el sello de SCS Software, no es ETS2.
+
+## Advertencia sobre APK freemium (0% simulación)
+
+- **APKs "mod" o "hackeados"** (dinero infinito, sin anuncios) que circulan en foros suelen traer **malware, spyware o adware**. No los instales.
+- **APK oficial freemium** significa: descarga desde **Google Play**, el juego es gratis, muestra anuncios y ofrece compras integradas opcionales. Ese es el modelo legítimo.
+- **APKPure y sitios similares** son útiles para descubrir el APK, pero instalar desde ahí requiere verificar la firma del desarrollador; Play Store es la vía más segura.
+- **Cuidado con clones**: "Truck Simulator Ultimate", "Truck Simulator USA" y variantes con nombres casi idénticos son comunes. Verifica el **desarrollador** (Zuuks, Wanda Software, VM3 Global) antes de instalar.
+
+## Requisitos técnicos típicos (freemium Android)
+
+Los tres candidatos corren en la mayoría de dispositivos Android modernos. La regla general del género:
+
+- **Mínimo realista**: Android 8.0+, 2–3 GB RAM, GPU integrada Adreno/Mali de gama media.
+- **Recomendado**: 4 GB RAM, almacenamiento libre de 2–4 GB, GPU de gama media-alta.
+- **Peso**: 1–3 GB por juego (más si descargas texturas HD).
+- **Offline**: los tres permiten jugar sin conexión; solo requieren internet para anuncios y compras.
+
+## Gaps no cubiertos (por presupuesto de investigación)
+
+Estas verificaciones quedaron pendientes y conviene hacerlas antes de instalar:
+
+- Ratings actuales de Play Store para cada juego (se verificó popularidad y modelo, no la nota exacta al día de hoy).
+- Comparativa técnica 1:1 de **Truck Simulator Ultimate vs Truckers of Europe 3** (física, gráficos, ciclo día/noche).
+- Riesgos específicos de APKs mod de Truck Simulator Ultimate (verificación de malware en foros).
+- Rendimiento real en dispositivos de gama baja (2 GB RAM).
+- Recepción de jugadores recientes (reseñas 2025–2026) para cada título.
+
+## Recomendación final
+
+**Instala primero `Truck Simulator : Ultimate` desde Google Play** (busca "Zuuks Games" como desarrollador). Si te gusta el toque europeo y la personalización, añade **Truckers of Europe 3**. Si te molesta la publicidad, prueba **Truck Star**. Descarta cualquier APK que prometa "ETS2 en Android" o "dinero infinito": no es freemium legítimo y pone en riesgo tu dispositivo.
+

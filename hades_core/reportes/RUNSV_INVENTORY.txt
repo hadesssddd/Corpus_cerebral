@@ -1,0 +1,16 @@
+=== RUNSV INVENTORY (2026-12-19T00:13:47Z) ===
+[ACTIVO]   cloudflared      runsv_pid=724
+[ACTIVO]   tor              runsv_pid=709
+[ACTIVO]   mysqld           runsv_pid=732
+[ACTIVO]   nginx            runsv_pid=742
+[ACTIVO]   php-fpm          runsv_pid=740
+[ACTIVO]   frida-server     runsv_pid=741
+[ACTIVO]   bitcoind         runsv_pid=749
+[ACTIVO]   dockerd          runsv_pid=745
+[ACTIVO]   telnetd          runsv_pid=752
+[ACTIVO]   cupsd            runsv_pid=721
+[ACTIVO]   busybox-httpd    runsv_pid=736
+[ACTIVO]   crond            runsv_pid=711
+
+=== PUERTOS TCP EN ESCUCHA ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

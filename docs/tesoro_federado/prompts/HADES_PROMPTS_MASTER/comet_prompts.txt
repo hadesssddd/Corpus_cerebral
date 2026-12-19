@@ -1,0 +1,3 @@
+# O mejor, ve directo a los archivos originales:
+find ~/AI_REPO -name "Comet*" -type d 2>/dev/null
+# Si encuentras el directorio, navega y ve los archivos

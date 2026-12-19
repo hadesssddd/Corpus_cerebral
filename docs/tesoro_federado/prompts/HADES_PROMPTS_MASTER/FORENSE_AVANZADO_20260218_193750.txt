@@ -1,0 +1,1927 @@
+[?2004h$ 
+[?2004l[?2004h$ echo "═══════════════════════════════════════════════════════════════════════════════"
+[?2004l═══════════════════════════════════════════════════════════════════════════════
+[?2004h$ echo "FORENSE AVANZADO - $(date '+%Y-%m-%d %H:%M:%S')"
+[?2004lFORENSE AVANZADO - 2026-02-18 19:37:50
+[?2004h$ echo "═══════════════════════════════════════════════════════════════════════════════"
+[?2004l═══════════════════════════════════════════════════════════════════════════════
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 1. KERNEL Y MEMORIA FÍSICA (bajo nivel)
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/kmsg (últimos 100 mensajes)"
+[?2004l>>> /proc/kmsg (últimos 100 mensajes)
+[?2004h$ dmesg | tail -100
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/meminfo completo"
+[?2004l>>> /proc/meminfo completo
+[?2004h$ cat /proc/meminfo
+[?2004lMemTotal:        7866316 kB
+MemFree:          169108 kB
+MemAvailable:    3592176 kB
+Buffers:            1604 kB
+Cached:          3094156 kB
+SwapCached:         7836 kB
+Active:          2793404 kB
+Inactive:        2616688 kB
+Active(anon):    1704564 kB
+Inactive(anon):   719032 kB
+Active(file):    1088840 kB
+Inactive(file):  1897656 kB
+Unevictable:       95576 kB
+Mlocked:           95576 kB
+SwapTotal:       6291452 kB
+SwapFree:        5539680 kB
+Dirty:              1100 kB
+Writeback:             0 kB
+AnonPages:       2406608 kB
+Mapped:          1596556 kB
+Shmem:             19504 kB
+KReclaimable:     521684 kB
+Slab:             664552 kB
+SReclaimable:     322328 kB
+SUnreclaim:       342224 kB
+KernelStack:       80576 kB
+ShadowCallStack:   20172 kB
+PageTables:       153876 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    10224608 kB
+Committed_AS:   268585712 kB
+VmallocTotal:   257687552 kB
+VmallocUsed:      284736 kB
+VmallocChunk:          0 kB
+Percpu:            10016 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+CmaTotal:         557056 kB
+CmaFree:            2504 kB
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/vmstat (estadísticas VM)"
+[?2004l>>> /proc/vmstat (estadísticas VM)
+[?2004h$ cat /proc/vmstat
+[?2004lcat: /proc/vmstat: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/zoneinfo (zonas de memoria)"
+[?2004l>>> /proc/zoneinfo (zonas de memoria)
+[?2004h$ cat /proc/zoneinfo
+[?2004lcat: /proc/zoneinfo: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/buddyinfo (fragmentación memoria)"
+[?2004l>>> /proc/buddyinfo (fragmentación memoria)
+[?2004h$ cat /proc/buddyinfo
+[?2004lcat: /proc/buddyinfo: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/slabinfo (cachés kernel)"
+[?2004l>>> /proc/slabinfo (cachés kernel)
+[?2004h$ cat /proc/slabinfo
+[?2004lcat: /proc/slabinfo: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/swaps"
+[?2004l>>> /proc/swaps
+[?2004h$ cat /proc/swaps
+[?2004lcat: /proc/swaps: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/diskstats"
+[?2004l>>> /proc/diskstats
+[?2004h$ cat /proc/diskstats
+[?2004lcat: /proc/diskstats: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 2. PROCESOS - ESTADOS COMPLETOS DEL KERNEL
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/stat de TODOS los procesos"
+[?2004l>>> /proc/[pid]/stat de TODOS los procesos
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/stat" ]; then
+[?2004l[?2004h>         echo "=== $pid ==="
+[?2004l[?2004h>         cat "$pid/stat" 2>/dev/null
+[?2004l[?2004h>         echo "---"
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304 ===
+22304 (bash) S 16531 22304 22304 34832 29071 4194304 6194 1146550 0 207 7 26 52164 6432 10 -10 1 0 1431768 11037036544 1408 18446744073709551615 435036422144 435037275760 549045170160 0 0 0 65536 3686404 1266794235 1 0 0 17 6 0 0 0 0 0 435037324144 435037333052 435949543424 549045171608 549045171652 549045171652 549045178319 0
+---
+=== /proc/29050 ===
+29050 (tee) S 22304 22304 22304 34832 29072 4194304 699 0 0 0 0 2 0 0 10 -10 1 0 1544992 11082911744 1376 18446744073709551615 369848785304 369849479264 549537674288 0 0 0 0 3670017 1073775864 1 0 0 17 6 0 0 0 0 0 369849566336 369849568128 370637598720 549537678306 549537678350 549537678350 549537685456 0
+---
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/status de TODOS los procesos"
+[?2004l>>> /proc/[pid]/status de TODOS los procesos
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/status" ]; then
+[?2004l[?2004h>         echo "=== $pid/status ==="
+[?2004l[?2004h>         cat "$pid/status" 2>/dev/null
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304/status ===
+Name:	bash
+Umask:	0077
+State:	S (sleeping)
+Tgid:	22304
+Ngid:	0
+Pid:	22304
+PPid:	16531
+TracerPid:	0
+Uid:	10374	10374	10374	10374
+Gid:	10374	10374	10374	10374
+FDSize:	256
+Groups:	1077 3003 9997 20374 50374 
+Kthread:	0
+VmPeak:	10778356 kB
+VmSize:	10778356 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	    5888 kB
+VmRSS:	    5632 kB
+RssAnon:	    1920 kB
+RssFile:	    3328 kB
+RssShmem:	     384 kB
+VmData:	    8716 kB
+VmStk:	     136 kB
+VmExe:	     836 kB
+VmLib:	    3076 kB
+VmPTE:	     208 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffff
+Threads:	1
+SigQ:	0/27682
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080010000
+SigIgn:	0000002000384004
+SigCgt:	0000004c4b81befb
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	not vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	228
+nonvoluntary_ctxt_switches:	469
+=== /proc/29050/status ===
+Name:	tee
+Umask:	0077
+State:	S (sleeping)
+Tgid:	29050
+Ngid:	0
+Pid:	29050
+PPid:	22304
+TracerPid:	0
+Uid:	10374	10374	10374	10374
+Gid:	10374	10374	10374	10374
+FDSize:	256
+Groups:	1077 3003 9997 20374 50374 
+Kthread:	0
+VmPeak:	10823412 kB
+VmSize:	10823156 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	    5504 kB
+VmRSS:	    5504 kB
+RssAnon:	    1024 kB
+RssFile:	    4224 kB
+RssShmem:	     256 kB
+VmData:	    2616 kB
+VmStk:	     136 kB
+VmExe:	     684 kB
+VmLib:	    7880 kB
+VmPTE:	     108 kB
+VmSwap:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffff
+Threads:	1
+SigQ:	0/27682
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080000000
+SigIgn:	0000002000380001
+SigCgt:	0000004c400084f8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	not vulnerable
+SpeculationIndirectBranch:	unknown
+Cpus_allowed:	ff
+Cpus_allowed_list:	0-7
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	136
+nonvoluntary_ctxt_switches:	16
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/cmdline (comandos reales)"
+[?2004l>>> /proc/[pid]/cmdline (comandos reales)
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/cmdline" ]; then
+[?2004l[?2004h>         cmd=$(cat "$pid/cmdline" 2>/dev/null | tr '\0' ' ')
+[?2004l[?2004h>         if [ -n "$cmd" ]; then
+[?2004l[?2004h>             echo "$pid: $cmd"
+[?2004l[?2004h>         fi
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l/proc/22304: /data/data/com.termux/files/usr/bin/bash -l 
+/proc/29050: tee -a FORENSE_AVANZADO_20260218_193750.txt 
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/environ (variables de entorno de cada proceso)"
+[?2004l>>> /proc/[pid]/environ (variables de entorno de cada proceso)
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/environ" ]; then
+[?2004l[?2004h>         echo "=== $pid/environ ==="
+[?2004l[?2004h>         cat "$pid/environ" 2>/dev/null | tr '\0' '\n'
+[?2004l[?2004h>         echo ""
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304/environ ===
+DEX2OATBOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system_ext/framework/miui-framework.jar:/system_ext/framework/miui-telephony-common.jar:/system_ext/framework/miui-enterprise-sdk.jar:/system_ext/framework/mediatek-telephony-base.jar:/system_ext/framework/mediatek-telephony-common.jar:/system_ext/framework/mediatek-carrier-config-manager.jar:/system_ext/framework/mediatek-common.jar:/system_ext/framework/mediatek-framework.jar:/system_ext/framework/mediatek-ims-common.jar:/system_ext/framework/mediatek-ims-base.jar:/system_ext/framework/mediatek-telecom-common.jar:/system_ext/framework/vendor.xiaomi.hardware.videoservice-V4-java.jar:/apex/com.android.i18n/javalib/core-icu4j.jar
+TERMUX_APP__LEGACY_DATA_DIR=/data/data/com.termux
+TERMUX_APP__SE_INFO=default:targetSdkVersion=28:complete
+TERMUX__USER_ID=0
+SHELL_CMD__APP_TERMINAL_SESSION_NUMBER_SINCE_BOOT=19
+EXTERNAL_STORAGE=/sdcard
+SHELL_CMD__SHELL_ID=0
+TERMUX_APP__APP_VERSION_NAME=0.119.0-beta.3
+HOME=/data/data/com.termux/files/home
+TERMUX__ROOTFS_DIR=/data/data/com.termux/files
+TERMUX_APP__APK_RELEASE=F_DROID
+TERMUX_APP__SE_FILE_CONTEXT=u:object_r:app_data_file:s0:c118,c257,c512,c768
+ANDROID_ASSETS=/system/app
+BOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system_ext/framework/miui-framework.jar:/system_ext/framework/miui-telephony-common.jar:/system_ext/framework/miui-enterprise-sdk.jar:/system_ext/framework/mediatek-telephony-base.jar:/system_ext/framework/mediatek-telephony-common.jar:/system_ext/framework/mediatek-carrier-config-manager.jar:/system_ext/framework/mediatek-common.jar:/system_ext/framework/mediatek-framework.jar:/system_ext/framework/mediatek-ims-common.jar:/system_ext/framework/mediatek-ims-base.jar:/system_ext/framework/mediatek-telecom-common.jar:/system_ext/framework/vendor.xiaomi.hardware.videoservice-V4-java.jar:/apex/com.android.i18n/javalib/core-icu4j.jar:/apex/com.android.adservices/javalib/framework-adservices.jar:/apex/com.android.adservices/javalib/framework-sdksandbox.jar:/apex/com.android.appsearch/javalib/framework-appsearch.jar:/apex/com.android.btservices/javalib/framework-bluetooth.jar:/apex/com.android.configinfrastructure/javalib/framework-configinfrastructure.jar:/apex/com.android.conscrypt/javalib/conscrypt.jar:/apex/com.android.devicelock/javalib/framework-devicelock.jar:/apex/com.android.healthfitness/javalib/framework-healthfitness.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar:/apex/com.android.media/javalib/updatable-media.jar:/apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar:/apex/com.android.mediaprovider/javalib/framework-pdf.jar:/apex/com.android.mediaprovider/javalib/framework-pdf-v.jar:/apex/com.android.mediaprovider/javalib/framework-photopicker.jar:/apex/com.android.nfcservices/javalib/framework-nfc.jar:/apex/com.android.ondevicepersonalization/javalib/framework-ondevicepersonalization.jar:/apex/com.android.os.statsd/javalib/framework-statsd.jar:/apex/com.android.permission/javalib/framework-permission.jar:/apex/com.android.permission/javalib/framework-permission-s.jar:/apex/com.android.profiling/javalib/framework-profiling.jar:/apex/com.android.scheduling/javalib/framework-scheduling.jar:/apex/com.android.sdkext/javalib/framework-sdkextensions.jar:/apex/com.android.tethering/javalib/framework-connectivity.jar:/apex/com.android.tethering/javalib/framework-connectivity-t.jar:/apex/com.android.tethering/javalib/framework-tethering.jar:/apex/com.android.uwb/javalib/framework-uwb.jar:/apex/com.android.virt/javalib/framework-virtualization.jar:/apex/com.android.wifi/javalib/framework-wifi.jar
+COLORTERM=truecolor
+TERMUX_APP__IS_INSTALLED_ON_EXTERNAL_STORAGE=false
+TERMUX_APP__DATA_DIR=/data/user/0/com.termux
+TMPDIR=/data/data/com.termux/files/usr/tmp
+TERMUX_APP__IS_DEBUGGABLE_BUILD=false
+TERMUX__HOME=/data/data/com.termux/files/home
+SHELL_CMD__RUNNER_NAME=terminal-session
+TERMUX_APP__APK_FILE=/data/app/~~lrCuU8HK3z5Hn3kYZBjwqQ==/com.termux-bj5xP13Ec_XDbyHcjPYGjw==/base.apk
+TERMUX_APP__PACKAGE_NAME=com.termux
+TERMUX_VERSION=0.119.0-beta.3
+TERM=xterm-256color
+ANDROID_DATA=/data
+PATH=/data/data/com.termux/files/usr/bin
+SHELL_CMD__APP_TERMINAL_SESSION_NUMBER_SINCE_APP_START=0
+TERMUX__SE_PROCESS_CONTEXT=u:r:untrusted_app_27:s0:c118,c257,c512,c768
+ANDROID_I18N_ROOT=/apex/com.android.i18n
+ANDROID_ROOT=/system
+TERMUX__UID=10374
+LANG=en_US.UTF-8
+TERMUX__PREFIX=/data/data/com.termux/files/usr
+LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec-ld-preload.so
+TERMUX_APP__PID=16531
+PREFIX=/data/data/com.termux/files/usr
+ANDROID_TZDATA_ROOT=/apex/com.android.tzdata
+SHELL=/data/data/com.termux/files/usr/bin/bash
+ASEC_MOUNTPOINT=/mnt/asec
+TERMUX__APPS_DIR=/data/user/0/com.termux/termux/apps
+PWD=/data/data/com.termux/files/home
+SYSTEMSERVERCLASSPATH=/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system_ext/framework/miui-services.jar:/apex/com.android.adservices/javalib/service-adservices.jar:/apex/com.android.adservices/javalib/service-sdksandbox.jar:/apex/com.android.appsearch/javalib/service-appsearch.jar:/apex/com.android.art/javalib/service-art.jar:/apex/com.android.compos/javalib/service-compos.jar:/apex/com.android.configinfrastructure/javalib/service-configinfrastructure.jar:/apex/com.android.healthfitness/javalib/service-healthfitness.jar:/apex/com.android.media/javalib/service-media-s.jar:/apex/com.android.ondevicepersonalization/javalib/service-ondevicepersonalization.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.rkpd/javalib/service-rkp.jar:/apex/com.android.virt/javalib/service-virtualization.jar
+TERMUX_APP__TARGET_SDK=28
+ANDROID__BUILD_VERSION_SDK=35
+SHELL_CMD__PACKAGE_NAME=com.termux
+ANDROID_ART_ROOT=/apex/com.android.art
+ANDROID_STORAGE=/storage
+TERMUX_APP__APP_VERSION_CODE=1022
+
+=== /proc/29050/environ ===
+SHELL=/data/data/com.termux/files/usr/bin/bash
+COLORTERM=truecolor
+HISTCONTROL=ignoreboth
+HISTSIZE=100
+PREFIX=/data/data/com.termux/files/usr
+JAVA_HOME=/data/data/com.termux/files/usr/lib/jvm/java-17-openjdk/
+SHELL_CMD__RUNNER_NAME=terminal-session
+TERMUX_APP__PACKAGE_NAME=com.termux
+TERMUX_APP__IS_INSTALLED_ON_EXTERNAL_STORAGE=false
+PWD=/data/data/com.termux/files/home
+TERMUX__HOME=/data/data/com.termux/files/home
+TERMUX_VERSION=0.119.0-beta.3
+TERMUX_APP__SE_INFO=default:targetSdkVersion=28:complete
+TERMUX__ROOTFS_DIR=/data/data/com.termux/files
+SYSTEMSERVERCLASSPATH=/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system_ext/framework/miui-services.jar:/apex/com.android.adservices/javalib/service-adservices.jar:/apex/com.android.adservices/javalib/service-sdksandbox.jar:/apex/com.android.appsearch/javalib/service-appsearch.jar:/apex/com.android.art/javalib/service-art.jar:/apex/com.android.compos/javalib/service-compos.jar:/apex/com.android.configinfrastructure/javalib/service-configinfrastructure.jar:/apex/com.android.healthfitness/javalib/service-healthfitness.jar:/apex/com.android.media/javalib/service-media-s.jar:/apex/com.android.ondevicepersonalization/javalib/service-ondevicepersonalization.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.rkpd/javalib/service-rkp.jar:/apex/com.android.virt/javalib/service-virtualization.jar
+EXTERNAL_STORAGE=/sdcard
+LD_PRELOAD=/data/data/com.termux/files/usr/lib/libtermux-exec-ld-preload.so
+HOME=/data/data/com.termux/files/home
+LANG=en_US.UTF-8
+TERMUX_APP__PID=16531
+TMUX_TMPDIR=/data/data/com.termux/files/usr/var/run
+TERMUX_APP__APP_VERSION_NAME=0.119.0-beta.3
+DEX2OATBOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system_ext/framework/miui-framework.jar:/system_ext/framework/miui-telephony-common.jar:/system_ext/framework/miui-enterprise-sdk.jar:/system_ext/framework/mediatek-telephony-base.jar:/system_ext/framework/mediatek-telephony-common.jar:/system_ext/framework/mediatek-carrier-config-manager.jar:/system_ext/framework/mediatek-common.jar:/system_ext/framework/mediatek-framework.jar:/system_ext/framework/mediatek-ims-common.jar:/system_ext/framework/mediatek-ims-base.jar:/system_ext/framework/mediatek-telecom-common.jar:/system_ext/framework/vendor.xiaomi.hardware.videoservice-V4-java.jar:/apex/com.android.i18n/javalib/core-icu4j.jar
+TMPDIR=/data/data/com.termux/files/usr/tmp
+ANDROID_DATA=/data
+TERMUX__APPS_DIR=/data/user/0/com.termux/termux/apps
+SHELL_CMD__SHELL_ID=0
+TERMUX__PREFIX=/data/data/com.termux/files/usr
+TERMUX_APP__SE_FILE_CONTEXT=u:object_r:app_data_file:s0:c118,c257,c512,c768
+ANDROID_STORAGE=/storage
+TERM=xterm-256color
+TERMUX_APP__IS_DEBUGGABLE_BUILD=false
+TERMUX_APP__APP_VERSION_CODE=1022
+ASEC_MOUNTPOINT=/mnt/asec
+TERMUX_APP__LEGACY_DATA_DIR=/data/data/com.termux
+ANDROID_I18N_ROOT=/apex/com.android.i18n
+SHLVL=0
+SHELL_CMD__APP_TERMINAL_SESSION_NUMBER_SINCE_APP_START=0
+ANDROID__BUILD_VERSION_SDK=35
+ANDROID_ROOT=/system
+BOOTCLASSPATH=/apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/framework-graphics.jar:/system/framework/framework-location.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system_ext/framework/miui-framework.jar:/system_ext/framework/miui-telephony-common.jar:/system_ext/framework/miui-enterprise-sdk.jar:/system_ext/framework/mediatek-telephony-base.jar:/system_ext/framework/mediatek-telephony-common.jar:/system_ext/framework/mediatek-carrier-config-manager.jar:/system_ext/framework/mediatek-common.jar:/system_ext/framework/mediatek-framework.jar:/system_ext/framework/mediatek-ims-common.jar:/system_ext/framework/mediatek-ims-base.jar:/system_ext/framework/mediatek-telecom-common.jar:/system_ext/framework/vendor.xiaomi.hardware.videoservice-V4-java.jar:/apex/com.android.i18n/javalib/core-icu4j.jar:/apex/com.android.adservices/javalib/framework-adservices.jar:/apex/com.android.adservices/javalib/framework-sdksandbox.jar:/apex/com.android.appsearch/javalib/framework-appsearch.jar:/apex/com.android.btservices/javalib/framework-bluetooth.jar:/apex/com.android.configinfrastructure/javalib/framework-configinfrastructure.jar:/apex/com.android.conscrypt/javalib/conscrypt.jar:/apex/com.android.devicelock/javalib/framework-devicelock.jar:/apex/com.android.healthfitness/javalib/framework-healthfitness.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar:/apex/com.android.media/javalib/updatable-media.jar:/apex/com.android.mediaprovider/javalib/framework-mediaprovider.jar:/apex/com.android.mediaprovider/javalib/framework-pdf.jar:/apex/com.android.mediaprovider/javalib/framework-pdf-v.jar:/apex/com.android.mediaprovider/javalib/framework-photopicker.jar:/apex/com.android.nfcservices/javalib/framework-nfc.jar:/apex/com.android.ondevicepersonalization/javalib/framework-ondevicepersonalization.jar:/apex/com.android.os.statsd/javalib/framework-statsd.jar:/apex/com.android.permission/javalib/framework-permission.jar:/apex/com.android.permission/javalib/framework-permission-s.jar:/apex/com.android.profiling/javalib/framework-profiling.jar:/apex/com.android.scheduling/javalib/framework-scheduling.jar:/apex/com.android.sdkext/javalib/framework-sdkextensions.jar:/apex/com.android.tethering/javalib/framework-connectivity.jar:/apex/com.android.tethering/javalib/framework-connectivity-t.jar:/apex/com.android.tethering/javalib/framework-tethering.jar:/apex/com.android.uwb/javalib/framework-uwb.jar:/apex/com.android.virt/javalib/framework-virtualization.jar:/apex/com.android.wifi/javalib/framework-wifi.jar
+LD_LIBRARY_PATH=/data/data/com.termux/files/home/.local/lib:
+TERMUX_APP__APK_RELEASE=F_DROID
+ISABEL_PATH=/data/data/com.termux/files/home/isabel_project
+ANDROID_TZDATA_ROOT=/apex/com.android.tzdata
+TERMUX__SE_PROCESS_CONTEXT=u:r:untrusted_app_27:s0:c118,c257,c512,c768
+SHELL_CMD__PACKAGE_NAME=com.termux
+PATH=/data/data/com.termux/files/home/.local/bin:/data/data/com.termux/files/home/isabel_project/bin:/data/data/com.termux/files/usr/bin
+TERMUX_APP__DATA_DIR=/data/user/0/com.termux
+HISTFILESIZE=100
+ANDROID_ART_ROOT=/apex/com.android.art
+TERMUX_APP__TARGET_SDK=28
+TERMUX__UID=10374
+TERMUX_APP__APK_FILE=/data/app/~~lrCuU8HK3z5Hn3kYZBjwqQ==/com.termux-bj5xP13Ec_XDbyHcjPYGjw==/base.apk
+TERMUX__USER_ID=0
+ANDROID_ASSETS=/system/app
+SHELL_CMD__APP_TERMINAL_SESSION_NUMBER_SINCE_BOOT=19
+_=/data/data/com.termux/files/usr/bin/tee
+
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/fd/ (descriptores de archivo abiertos)"
+[?2004l>>> /proc/[pid]/fd/ (descriptores de archivo abiertos)
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -d "$pid/fd" ]; then
+[?2004l[?2004h>         echo "=== $pid/fd ==="
+[?2004l[?2004h>         ls -la "$pid/fd" 2>/dev/null
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304/fd ===
+total 0
+dr-x------. 2 u0_a374 u0_a374  4 Feb 18 19:37 .
+dr-xr-xr-x. 9 u0_a374 u0_a374  0 Feb 18 19:34 ..
+lrwx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 0 -> /dev/pts/16
+l-wx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 1 -> pipe:[1320213]
+l-wx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 2 -> pipe:[1320213]
+lrwx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 255 -> /dev/pts/16
+=== /proc/29050/fd ===
+total 0
+dr-x------. 2 u0_a374 u0_a374  4 Feb 18 19:37 .
+dr-xr-xr-x. 9 u0_a374 u0_a374  0 Feb 18 19:37 ..
+lr-x------. 1 u0_a374 u0_a374 64 Feb 18 19:37 0 -> pipe:[1320213]
+lrwx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 1 -> /dev/pts/16
+lrwx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 2 -> /dev/pts/16
+l-wx------. 1 u0_a374 u0_a374 64 Feb 18 19:37 3 -> /data/data/com.termux/files/home/FORENSE_AVANZADO_20260218_193750.txt
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/maps (mapas de memoria)"
+[?2004l>>> /proc/[pid]/maps (mapas de memoria)
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/maps" ]; then
+[?2004l[?2004h>         echo "=== $pid/maps ==="
+[?2004l[?2004h>         cat "$pid/maps" 2>/dev/null | head -50
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304/maps ===
+654a310000-654a3e1000 r-xp 00000000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+654a3e4000-654a3e9000 r--p 000d0000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+654a3ec000-654a3ef000 rw-p 000d4000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+654a3ef000-654a3f9000 rw-p 00000000 00:00 0                              [anon:.bss]
+6e40d93000-6e40d94000 ---p 00000000 00:00 0 
+6e40d94000-6e40e15000 rw-p 00000000 00:00 0                              [anon:scudo:secondary]
+6e40e15000-6e40e16000 ---p 00000000 00:00 0 
+6e40e16000-6e41140000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+6e41140000-6e41141000 r--p 00000000 00:00 0                              [anon:cfi shadow]
+6e41141000-6e4118c000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+6e4118c000-6e4118d000 r--p 00000000 00:00 0                              [anon:cfi shadow]
+6e4118d000-6e4119c000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+6e4119c000-6e4119d000 r--p 00000000 00:00 0                              [anon:cfi shadow]
+6e4119d000-6ec0e16000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+6ec0e16000-6ec0e29000 r--p 00000000 07:110 45                            /apex/com.android.runtime/lib64/bionic/libm.so
+6ec0e29000-6ec0e2a000 ---p 00000000 00:00 0                              [page size compat]
+6ec0e2a000-6ec0e4f000 r-xp 00014000 07:110 45                            /apex/com.android.runtime/lib64/bionic/libm.so
+6ec0e4f000-6ec0e52000 ---p 00000000 00:00 0                              [page size compat]
+6ec0e52000-6ec0e53000 r--p 0003c000 07:110 45                            /apex/com.android.runtime/lib64/bionic/libm.so
+6ec0e53000-6ec0e56000 ---p 00000000 00:00 0 
+6ec0e56000-6ec0e57000 rw-p 00040000 07:110 45                            /apex/com.android.runtime/lib64/bionic/libm.so
+6ec0e9b000-6ec0f20000 r--p 00000000 fe:10 28027904                       /system/lib64/libc++.so
+6ec0f20000-6ec0f23000 ---p 00000000 00:00 0 
+6ec0f23000-6ec0f9e000 r-xp 00084000 fe:10 28027904                       /system/lib64/libc++.so
+6ec0f9e000-6ec0fa1000 ---p 00000000 00:00 0 
+6ec0fa1000-6ec0fa9000 r--p 000fe000 fe:10 28027904                       /system/lib64/libc++.so
+6ec0fa9000-6ec0fac000 ---p 00000000 00:00 0 
+6ec0fac000-6ec0fad000 rw-p 00105000 fe:10 28027904                       /system/lib64/libc++.so
+6ec0fad000-6ec0fb4000 rw-p 00000000 00:00 0                              [anon:.bss]
+6ec0fc9000-6ec0fcc000 r--p 00000000 fe:10 28029963                       /system/lib64/libnetd_client.so
+6ec0fcc000-6ec0fcd000 ---p 00000000 00:00 0                              [page size compat]
+6ec0fcd000-6ec0fd1000 r-xp 00004000 fe:10 28029963                       /system/lib64/libnetd_client.so
+6ec0fd1000-6ec0fd2000 r--p 00008000 fe:10 28029963                       /system/lib64/libnetd_client.so
+6ec0fd2000-6ec0fd5000 ---p 00000000 00:00 0 
+6ec0fd5000-6ec0fd6000 rw-p 0000c000 fe:10 28029963                       /system/lib64/libnetd_client.so
+6ec103c000-6ec105c000 r--s 00000000 00:12 131                            /dev/__properties__/u:object_r:build_prop:s0
+6ec105c000-6ec106b000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6ec106b000-6ec10ab000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6ec10ab000-6ed105d000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6ed105d000-6ed109d000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6ed109d000-6ee1064000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6ee1064000-6ee10a4000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6ee10a4000-6f01068000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6f01068000-6f010a8000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6f010a8000-6f11068000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6f11068000-6f110a8000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6f110a8000-6f3106b000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6f3106b000-6f310ab000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+6f310ab000-6f41063000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+6f41063000-6f410a3000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+=== /proc/29050/maps ===
+561cad0000-561cb46000 r--p 00000000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+561cb49000-561cbf4000 r-xp 00075000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+561cbf7000-561cc05000 r--p 0011f000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+561cc08000-561cc09000 rw-p 0012c000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+561cc09000-561cca0000 rw-p 00000000 00:00 0                              [anon:.bss]
+77f823a000-77f84ea000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+77f84ea000-77f84eb000 r--p 00000000 00:00 0                              [anon:cfi shadow]
+77f84eb000-77f860e000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+77f860e000-77f860f000 r--p 00000000 00:00 0                              [anon:cfi shadow]
+77f860f000-787823a000 ---p 00000000 00:00 0                              [anon:cfi shadow]
+787823a000-78c823e000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+78c823e000-78c827e000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+78c827e000-791823e000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+791823e000-791827e000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+791827e000-79c8244000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+79c8244000-79c8284000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+79c8284000-7a08249000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+7a08249000-7a08289000 rw-p 00000000 00:00 0                              [anon:scudo:primary]
+7a08289000-7a8823a000 ---p 00000000 00:00 0                              [anon:scudo:primary_reserve]
+7a8823a000-7a8826a000 r--p 00000000 fe:40 1145911                        /data/data/com.termux/files/usr/lib/libpcre2-8.so
+7a8826a000-7a8826d000 ---p 00000000 00:00 0 
+7a8826d000-7a882b5000 r-xp 0002f000 fe:40 1145911                        /data/data/com.termux/files/usr/lib/libpcre2-8.so
+7a882b5000-7a882b8000 ---p 00000000 00:00 0 
+7a882b8000-7a882b9000 r--p 00076000 fe:40 1145911                        /data/data/com.termux/files/usr/lib/libpcre2-8.so
+7a882b9000-7a882bc000 ---p 00000000 00:00 0 
+7a882bc000-7a882bd000 rw-p 00076000 fe:40 1145911                        /data/data/com.termux/files/usr/lib/libpcre2-8.so
+7a882dd000-7a8875b000 r-xp 00000000 fe:40 1125593                        /data/data/com.termux/files/usr/lib/libcrypto.so.3
+7a8875b000-7a8875e000 ---p 00000000 00:00 0 
+7a8875e000-7a887d5000 r--p 0047d000 fe:40 1125593                        /data/data/com.termux/files/usr/lib/libcrypto.so.3
+7a887d5000-7a887d8000 ---p 00000000 00:00 0 
+7a887d8000-7a887db000 rw-p 004f3000 fe:40 1125593                        /data/data/com.termux/files/usr/lib/libcrypto.so.3
+7a887db000-7a887dd000 rw-p 00000000 00:00 0                              [anon:.bss]
+7a88800000-7a89e00000 ---p 00000000 00:00 0 
+7a89e86000-7a89e89000 r--p 00000000 fe:10 28029963                       /system/lib64/libnetd_client.so
+7a89e89000-7a89e8a000 ---p 00000000 00:00 0                              [page size compat]
+7a89e8a000-7a89e8e000 r-xp 00004000 fe:10 28029963                       /system/lib64/libnetd_client.so
+7a89e8e000-7a89e8f000 r--p 00008000 fe:10 28029963                       /system/lib64/libnetd_client.so
+7a89e8f000-7a89e92000 ---p 00000000 00:00 0 
+7a89e92000-7a89e93000 rw-p 0000c000 fe:10 28029963                       /system/lib64/libnetd_client.so
+7a89ed8000-7a89f1c000 r--p 00000000 07:110 41                            /apex/com.android.runtime/lib64/bionic/libc.so
+7a89f1c000-7a89fb2000 r-xp 00044000 07:110 41                            /apex/com.android.runtime/lib64/bionic/libc.so
+7a89fb2000-7a89fb4000 ---p 00000000 00:00 0                              [page size compat]
+7a89fb4000-7a89fb8000 r--p 000dc000 07:110 41                            /apex/com.android.runtime/lib64/bionic/libc.so
+7a89fb8000-7a89fb9000 rw-p 000e0000 07:110 41                            /apex/com.android.runtime/lib64/bionic/libc.so
+7a89fb9000-7a89fd0000 rw-p 00000000 00:00 0                              [anon:.bss]
+7a89fd0000-7a89fd4000 r--p 00000000 00:00 0                              [anon:.bss]
+7a89fd4000-7a89fdc000 rw-p 00000000 00:00 0                              [anon:.bss]
+7a8a021000-7a8a110000 r--p 00000000 fe:40 1145819                        /data/data/com.termux/files/usr/lib/libiconv.so
+7a8a110000-7a8a113000 ---p 00000000 00:00 0 
+7a8a113000-7a8a12b000 r-xp 000ee000 fe:40 1145819                        /data/data/com.termux/files/usr/lib/libiconv.so
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/[pid]/smaps (estadísticas detalladas de memoria)"
+[?2004l>>> /proc/[pid]/smaps (estadísticas detalladas de memoria)
+[?2004h$ for pid in /proc/[0-9]*; do
+[?2004l[?2004h>     if [ -f "$pid/smaps" ]; then
+[?2004l[?2004h>         echo "=== $pid/smaps (primeras 100 líneas) ==="
+[?2004l[?2004h>         cat "$pid/smaps" 2>/dev/null | head -100
+[?2004l[?2004h>     fi
+[?2004l[?2004h> done
+[?2004l=== /proc/22304/smaps (primeras 100 líneas) ===
+654a310000-654a3e1000 r-xp 00000000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+Size:                836 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                 696 kB
+Pss:                 696 kB
+Pss_Dirty:             0 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:       696 kB
+Private_Dirty:         0 kB
+Referenced:          680 kB
+Anonymous:             0 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd ex mr mw me 
+654a3e4000-654a3e9000 r--p 000d0000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+Size:                 20 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                  20 kB
+Pss:                  20 kB
+Pss_Dirty:            20 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:        20 kB
+Referenced:           12 kB
+Anonymous:            20 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd mr mw me ac 
+654a3ec000-654a3ef000 rw-p 000d4000 fe:40 848291                         /data/data/com.termux/files/usr/bin/bash
+Size:                 12 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                  12 kB
+Pss:                  12 kB
+Pss_Dirty:            12 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:        12 kB
+Referenced:           12 kB
+Anonymous:            12 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac 
+654a3ef000-654a3f9000 rw-p 00000000 00:00 0                              [anon:.bss]
+Size:                 40 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                  36 kB
+Pss:                  36 kB
+Pss_Dirty:            36 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:        36 kB
+Referenced:           28 kB
+Anonymous:            36 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac 
+=== /proc/29050/smaps (primeras 100 líneas) ===
+561cad0000-561cb46000 r--p 00000000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+Size:                472 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                 308 kB
+Pss:                 117 kB
+Pss_Dirty:             0 kB
+Shared_Clean:        292 kB
+Shared_Dirty:          0 kB
+Private_Clean:        16 kB
+Private_Dirty:         0 kB
+Referenced:          304 kB
+Anonymous:             0 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd mr mw me 
+561cb49000-561cbf4000 r-xp 00075000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+Size:                684 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                 320 kB
+Pss:                 109 kB
+Pss_Dirty:             0 kB
+Shared_Clean:        320 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:         0 kB
+Referenced:          312 kB
+Anonymous:             0 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd ex mr mw me 
+561cbf7000-561cc05000 r--p 0011f000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+Size:                 56 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                  56 kB
+Pss:                  56 kB
+Pss_Dirty:            56 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:        56 kB
+Referenced:           56 kB
+Anonymous:            56 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd mr mw me ac 
+561cc08000-561cc09000 rw-p 0012c000 fe:40 1240280                        /data/data/com.termux/files/usr/bin/coreutils
+Size:                  4 kB
+KernelPageSize:        4 kB
+MMUPageSize:           4 kB
+Rss:                   4 kB
+Pss:                   4 kB
+Pss_Dirty:             4 kB
+Shared_Clean:          0 kB
+Shared_Dirty:          0 kB
+Private_Clean:         0 kB
+Private_Dirty:         4 kB
+Referenced:            4 kB
+Anonymous:             4 kB
+KSM:                   0 kB
+LazyFree:              0 kB
+AnonHugePages:         0 kB
+ShmemPmdMapped:        0 kB
+FilePmdMapped:         0 kB
+Shared_Hugetlb:        0 kB
+Private_Hugetlb:       0 kB
+Swap:                  0 kB
+SwapPss:               0 kB
+Locked:                0 kB
+THPeligible:           0
+VmFlags: rd wr mr mw me ac 
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 3. SISTEMA DE ARCHIVOS - FORENSE PROFUNDO
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/mounts (montajes reales)"
+[?2004l>>> /proc/mounts (montajes reales)
+[?2004h$ cat /proc/mounts
+[?2004l/dev/block/dm-16 / erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /dev tmpfs rw,seclabel,nosuid,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+devpts /dev/pts devpts rw,seclabel,relatime,mode=600,ptmxmode=000 0 0
+none /dev/blkio cgroup rw,nosuid,nodev,noexec,relatime,blkio 0 0
+none /dev/cpuctl cgroup rw,nosuid,nodev,noexec,relatime,cpu 0 0
+none /dev/cpuset cgroup rw,nosuid,nodev,noexec,relatime,cpuset,noprefix,release_agent=/sbin/cpuset_release_agent 0 0
+none /dev/memcg cgroup rw,nosuid,nodev,noexec,relatime,memory 0 0
+binder /dev/binderfs binder rw,relatime,max=1048576,stats=global 0 0
+adb /dev/usb-ffs/adb functionfs rw,relatime 0 0
+mtp /dev/usb-ffs/mtp functionfs rw,relatime 0 0
+ptp /dev/usb-ffs/ptp functionfs rw,relatime 0 0
+proc /proc proc rw,relatime,gid=3009,hidepid=invisible 0 0
+sysfs /sys sysfs rw,seclabel,relatime 0 0
+selinuxfs /sys/fs/selinux selinuxfs rw,relatime 0 0
+none /sys/fs/cgroup cgroup2 rw,nosuid,nodev,noexec,relatime,memory_recursiveprot 0 0
+tracefs /sys/kernel/tracing tracefs rw,seclabel,relatime,gid=3012 0 0
+none /sys/fs/fuse/connections fusectl rw,relatime 0 0
+bpf /sys/fs/bpf bpf rw,nosuid,nodev,noexec,relatime 0 0
+pstore /sys/fs/pstore pstore rw,seclabel,nosuid,nodev,noexec,relatime 0 0
+tmpfs /mnt tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755,gid=1000 0 0
+/dev/block/dm-20 /mnt/vendor/mi_ext erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /mnt/installer tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755,gid=1000 0 0
+/dev/fuse /mnt/installer/0/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+tmpfs /mnt/androidwritable tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755,gid=1000 0 0
+/dev/fuse /mnt/androidwritable/0/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+/dev/block/mmcblk0p20 /mnt/vendor/protect_f ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1 0 0
+/dev/block/mmcblk0p21 /mnt/vendor/protect_s ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1 0 0
+/dev/block/mmcblk0p16 /mnt/vendor/nvdata ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1 0 0
+/dev/block/mmcblk0p15 /mnt/vendor/nvcfg ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1 0 0
+/dev/block/mmcblk0p17 /mnt/vendor/persist ext4 rw,seclabel,nosuid,nodev,noatime,nodelalloc,noauto_da_alloc,commit=1 0 0
+/dev/block/by-name/rescue /mnt/rescue ext4 rw,seclabel,noatime 0 0
+/dev/fuse /mnt/user/0/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+/dev/block/dm-64 /mnt/pass_through/0/emulated f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/fuse /mnt/hyperos_sandbox/0 fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+/dev/block/mmcblk0p13 /metadata ext4 rw,seclabel,nosuid,nodev,noatime,discard 0 0
+/dev/block/dm-17 /system_ext erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /system_ext/etc/permissions overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system_ext/etc/permissions:/system_ext/etc/permissions,redirect_dir=on 0 0
+overlay /system_ext/app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system_ext/app:system_ext/app,redirect_dir=on 0 0
+overlay /system_ext/priv-app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system_ext/priv-app:system_ext/priv-app,redirect_dir=on 0 0
+/dev/block/dm-18 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-19 /product erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /product/overlay overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/overlay/:/product/overlay,redirect_dir=on 0 0
+overlay /product/app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/app/:/product/app,redirect_dir=on 0 0
+overlay /product/priv-app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/priv-app/:/product/priv-app,redirect_dir=on 0 0
+overlay /product/lib overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/lib/:/product/lib,redirect_dir=on 0 0
+overlay /product/lib64 overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/lib64/:/product/lib64,redirect_dir=on 0 0
+overlay /product/bin overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/bin/:/product/bin,redirect_dir=on 0 0
+overlay /product/framework overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/framework/:/product/framework,redirect_dir=on 0 0
+overlay /product/media overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/media/:/product/media,redirect_dir=on 0 0
+overlay /product/opcust overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/opcust/:/product/opcust,redirect_dir=on 0 0
+overlay /product/data-app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/data-app/:/product/data-app,redirect_dir=on 0 0
+overlay /product/etc/sysconfig overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/sysconfig/:/product/etc/sysconfig,redirect_dir=on 0 0
+overlay /product/etc/permissions overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/permissions/:/product/etc/permissions,redirect_dir=on 0 0
+overlay /product/usr overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/usr:/product/usr,redirect_dir=on 0 0
+overlay /product/usr overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/usr:/product/usr,redirect_dir=on 0 0
+overlay /product/etc/precust_theme overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/precust_theme:/product/etc/precust_theme,redirect_dir=on 0 0
+overlay /product/etc/precust_theme overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/precust_theme:product/etc/precust_theme,redirect_dir=on 0 0
+overlay /product/etc/preferred-apps overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/preferred-apps:/product/etc/preferred-apps,redirect_dir=on 0 0
+overlay /product/etc/security overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/product/etc/security:/product/etc/security,redirect_dir=on 0 0
+/dev/block/dm-21 /vendor_dlkm erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-22 /odm_dlkm erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/dm-23 /system_dlkm erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /apex tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+/dev/block/loop5 /apex/com.android.nfcservices@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop5 /apex/com.android.nfcservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop3 /apex/com.android.virt@2 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-63 /apex/com.android.media.swcodec@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-59 /apex/com.android.conscrypt@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-62 /apex/com.android.adbd@361153600 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop3 /apex/com.android.virt ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-63 /apex/com.android.media.swcodec ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-62 /apex/com.android.adbd ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-59 /apex/com.android.conscrypt ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-58 /apex/com.android.tzdata@361157000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-58 /apex/com.android.tzdata ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop13 /apex/com.android.vndk.v34@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop9 /apex/com.android.i18n@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop9 /apex/com.android.i18n ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop13 /apex/com.android.vndk.v34 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop10 /apex/com.android.wifi@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop14 /apex/com.android.apex.cts.shim@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop11 /apex/com.android.btservices@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop10 /apex/com.android.wifi ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop15 /apex/com.android.profiling@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop11 /apex/com.android.btservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop15 /apex/com.android.profiling ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-54 /apex/com.android.appsearch@361154280 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-39 /apex/com.android.configinfrastructure@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-54 /apex/com.android.appsearch ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-39 /apex/com.android.configinfrastructure ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop14 /apex/com.android.apex.cts.shim ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop18 /apex/com.android.hardware.cas@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-43 /apex/com.android.neuralnetworks@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-44 /apex/com.android.cellbroadcast@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop20 /apex/com.android.vndk.v31@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-43 /apex/com.android.neuralnetworks ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop20 /apex/com.android.vndk.v31 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop18 /apex/com.android.hardware.cas ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-44 /apex/com.android.cellbroadcast ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop21 /apex/com.android.devicelock@343201000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop21 /apex/com.android.devicelock ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop24 /apex/com.android.uwb@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-36 /apex/com.android.adservices@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-36 /apex/com.android.adservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop24 /apex/com.android.uwb ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-32 /apex/com.android.mediaprovider@361153920 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-41 /apex/com.android.extservices@361153323 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-32 /apex/com.android.mediaprovider ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-41 /apex/com.android.extservices ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop26 /apex/com.android.rkpd@352090000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop26 /apex/com.android.rkpd ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop29 /apex/com.android.vndk.v33@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop29 /apex/com.android.vndk.v33 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop33 /apex/com.android.compos@2 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop30 /apex/com.google.android.widevine@190240725 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop34 /apex/com.android.runtime@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-48 /apex/com.android.os.statsd@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop30 /apex/com.google.android.widevine ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop33 /apex/com.android.compos ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-48 /apex/com.android.os.statsd ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop34 /apex/com.android.runtime ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-42 /apex/com.android.art@361154300 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-30 /apex/com.android.permission@361154140 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-49 /apex/com.android.media@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-30 /apex/com.android.permission ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-42 /apex/com.android.art ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-49 /apex/com.android.media ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop35 /apex/com.google.mainline.primary.libs@351165000 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-28 /apex/com.android.resolv@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-28 /apex/com.android.resolv ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-34 /apex/com.android.healthfitness@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-34 /apex/com.android.healthfitness ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-26 /apex/com.android.sdkext@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-26 /apex/com.android.sdkext ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-33 /apex/com.android.ipsec@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-33 /apex/com.android.ipsec ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-25 /apex/com.android.tethering@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-31 /apex/com.android.ondevicepersonalization@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-31 /apex/com.android.ondevicepersonalization ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-25 /apex/com.android.tethering ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-27 /apex/com.android.scheduling@361153320 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/dm-27 /apex/com.android.scheduling ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+tmpfs /apex/apex-info-list.xml tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+tmpfs /bootstrap-apex tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+/dev/block/loop2 /bootstrap-apex/com.android.tzdata@351400020 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop1 /bootstrap-apex/com.android.i18n@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop2 /bootstrap-apex/com.android.tzdata ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop1 /bootstrap-apex/com.android.i18n ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop0 /bootstrap-apex/com.android.runtime@1 ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+/dev/block/loop0 /bootstrap-apex/com.android.runtime ext4 ro,dirsync,seclabel,nodev,noatime 0 0
+tmpfs /bootstrap-apex/apex-info-list.xml tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+tmpfs /linkerconfig tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+tmpfs /linkerconfig tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755 0 0
+tmpfs /tmp tmpfs rw,seclabel,relatime,size=3842468k,nr_inodes=960617 0 0
+none /config configfs rw,nosuid,nodev,noexec,relatime 0 0
+/dev/block/dm-20 /mi_ext erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+overlay /system/app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system/app/:/product/pangu/system/app/:/system/app,redirect_dir=on 0 0
+overlay /system/priv-app overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system/priv-app/:/product/pangu/system/priv-app/:/system/priv-app,redirect_dir=on 0 0
+overlay /system/framework overlay ro,seclabel,relatime,lowerdir=/product/pangu/system/framework/:/system/framework,redirect_dir=on 0 0
+overlay /system/etc/sysconfig overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system/etc/sysconfig/:/system/etc/sysconfig,redirect_dir=on 0 0
+overlay /system/etc/permissions overlay ro,seclabel,relatime,lowerdir=/mnt/vendor/mi_ext/system/etc/permissions/:/product/pangu/system/etc/permissions/:/system/etc/permissions,redirect_dir=on 0 0
+/dev/block/dm-64 /data f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data/user/0 f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/proc/self/fd/14 /data/incremental/MT_data_app_vmdl194/mount incremental-fs rw,seclabel,nosuid,nodev,noatime,read_timeout_ms=10000,readahead=0,report_uid,sysfs_name=MT_data_app_vmdl1940196608d-414c-485a-bcc3-c2b304f1af54 0 0
+/proc/self/fd/14 /data/app/~~UkuIZcRBLSd4ETAc_yeHBw== incremental-fs rw,seclabel,nosuid,nodev,noatime,read_timeout_ms=10000,readahead=0,report_uid,sysfs_name=MT_data_app_vmdl1940196608d-414c-485a-bcc3-c2b304f1af54 0 0
+tmpfs /data_mirror tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,mode=700,gid=1000 0 0
+/dev/block/dm-64 /data_mirror/data_ce/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/data_ce/null/0 f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/data_de/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/misc_ce/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/misc_de/null f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/storage_area f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/cur_profiles f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-64 /data_mirror/ref_profiles f2fs rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,gc_merge,discard,discard_unit=block,user_xattr,inline_xattr,acl,inline_data,inline_dentry,noflush_merge,barrier,extent_cache,age_extent_cache,mode=adaptive,active_logs=6,reserve_root=134217,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,checkpoint_merge,fsync_mode=nobarrier,atgc,memory=normal,errors=continue 0 0
+/dev/block/dm-66 /cust erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+tmpfs /storage tmpfs rw,seclabel,nosuid,nodev,noexec,relatime,size=3842468k,nr_inodes=960617,mode=755,gid=1000 0 0
+/dev/fuse /storage/emulated fuse rw,lazytime,nosuid,nodev,noexec,noatime,user_id=0,group_id=0,allow_other 0 0
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/filesystems"
+[?2004l>>> /proc/filesystems
+[?2004h$ cat /proc/filesystems
+[?2004lcat: /proc/filesystems: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/partitions"
+[?2004l>>> /proc/partitions
+[?2004h$ cat /proc/partitions
+[?2004lcat: /proc/partitions: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/mtd (dispositivos MTD si existen)"
+[?2004l>>> /proc/mtd (dispositivos MTD si existen)
+[?2004h$ cat /proc/mtd 2>/dev/null || echo "No MTD"
+[?2004lNo MTD
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/emmc (info eMMC si existe)"
+[?2004l>>> /proc/emmc (info eMMC si existe)
+[?2004h$ cat /proc/emmc 2>/dev/null || echo "No eMMC info"
+[?2004lNo eMMC info
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/scsi/scsi (dispositivos SCSI)"
+[?2004l>>> /proc/scsi/scsi (dispositivos SCSI)
+[?2004h$ cat /proc/scsi/scsi 2>/dev/null || echo "No SCSI"
+[?2004lNo SCSI
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 4. RED - ESTADÍSTICAS DEL KERNEL
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/tcp (conexiones TCP)"
+[?2004l>>> /proc/net/tcp (conexiones TCP)
+[?2004h$ cat /proc/net/tcp
+[?2004lcat: /proc/net/tcp: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/tcp6 (conexiones TCP IPv6)"
+[?2004l>>> /proc/net/tcp6 (conexiones TCP IPv6)
+[?2004h$ cat /proc/net/tcp6
+[?2004lcat: /proc/net/tcp6: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/udp (conexiones UDP)"
+[?2004l>>> /proc/net/udp (conexiones UDP)
+[?2004h$ cat /proc/net/udp
+[?2004lcat: /proc/net/udp: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/udp6 (conexiones UDP IPv6)"
+[?2004l>>> /proc/net/udp6 (conexiones UDP IPv6)
+[?2004h$ cat /proc/net/udp6
+[?2004lcat: /proc/net/udp6: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/raw (sockets raw)"
+[?2004l>>> /proc/net/raw (sockets raw)
+[?2004h$ cat /proc/net/raw
+[?2004lcat: /proc/net/raw: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/unix (sockets Unix)"
+[?2004l>>> /proc/net/unix (sockets Unix)
+[?2004h$ cat /proc/net/unix
+[?2004lcat: /proc/net/unix: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/netlink (sockets netlink)"
+[?2004l>>> /proc/net/netlink (sockets netlink)
+[?2004h$ cat /proc/net/netlink
+[?2004lcat: /proc/net/netlink: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/dev (estadísticas de interfaces)"
+[?2004l>>> /proc/net/dev (estadísticas de interfaces)
+[?2004h$ cat /proc/net/dev
+[?2004lcat: /proc/net/dev: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/snmp (estadísticas SNMP)"
+[?2004l>>> /proc/net/snmp (estadísticas SNMP)
+[?2004h$ cat /proc/net/snmp
+[?2004lcat: /proc/net/snmp: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/sockstat (estadísticas de sockets)"
+[?2004l>>> /proc/net/sockstat (estadísticas de sockets)
+[?2004h$ cat /proc/net/sockstat
+[?2004lcat: /proc/net/sockstat: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/arp (tabla ARP)"
+[?2004l>>> /proc/net/arp (tabla ARP)
+[?2004h$ cat /proc/net/arp
+[?2004lcat: /proc/net/arp: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/route (tabla de rutas)"
+[?2004l>>> /proc/net/route (tabla de rutas)
+[?2004h$ cat /proc/net/route
+[?2004lcat: /proc/net/route: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/net/ipv6_route (rutas IPv6)"
+[?2004l>>> /proc/net/ipv6_route (rutas IPv6)
+[?2004h$ cat /proc/net/ipv6_route 2>/dev/null || echo "No IPv6 routes"
+[?2004lNo IPv6 routes
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 5. SEGURIDAD Y PERMISOS - SELINUX Y MÁS
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/self/attr/current (contexto SELinux actual)"
+[?2004l>>> /proc/self/attr/current (contexto SELinux actual)
+[?2004h$ cat /proc/self/attr/current 2>/dev/null || echo "No SELinux"
+[?2004lu:r:untrusted_app_27:s0:c118,c257,c512,c768 [?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/1/attr/current (contexto SELinux de init)"
+[?2004l>>> /proc/1/attr/current (contexto SELinux de init)
+[?2004h$ cat /proc/1/attr/current 2>/dev/null || echo "No SELinux"
+[?2004lNo SELinux
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/keys (claves de seguridad)"
+[?2004l>>> /proc/keys (claves de seguridad)
+[?2004h$ cat /proc/keys 2>/dev/null || echo "No keys access"
+[?2004lNo keys access
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/key-users"
+[?2004l>>> /proc/key-users
+[?2004h$ cat /proc/key-users 2>/dev/null || echo "No key-users"
+[?2004lNo key-users
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/sys/kernel (todos los parámetros sysctl)"
+[?2004l>>> /proc/sys/kernel (todos los parámetros sysctl)
+[?2004h$ find /proc/sys/kernel -type f -exec echo "=== {} ===" \; -exec cat {} \; 2>/dev/null
+[?2004l=== /proc/sys/kernel/arch ===
+=== /proc/sys/kernel/bpf_stats_enabled ===
+=== /proc/sys/kernel/cad_pid ===
+=== /proc/sys/kernel/cap_last_cap ===
+=== /proc/sys/kernel/core_pattern ===
+=== /proc/sys/kernel/core_pipe_limit ===
+=== /proc/sys/kernel/core_uses_pid ===
+=== /proc/sys/kernel/ctrl-alt-del ===
+=== /proc/sys/kernel/dmesg_restrict ===
+=== /proc/sys/kernel/domainname ===
+=== /proc/sys/kernel/firmware_config/force_sysfs_fallback ===
+=== /proc/sys/kernel/firmware_config/ignore_sysfs_fallback ===
+=== /proc/sys/kernel/ftrace_dump_on_oops ===
+=== /proc/sys/kernel/hostname ===
+=== /proc/sys/kernel/hung_task_all_cpu_backtrace ===
+=== /proc/sys/kernel/hung_task_check_count ===
+=== /proc/sys/kernel/hung_task_check_interval_secs ===
+=== /proc/sys/kernel/hung_task_panic ===
+=== /proc/sys/kernel/hung_task_timeout_secs ===
+=== /proc/sys/kernel/hung_task_warnings ===
+=== /proc/sys/kernel/io_uring_disabled ===
+=== /proc/sys/kernel/io_uring_group ===
+=== /proc/sys/kernel/keys/gc_delay ===
+=== /proc/sys/kernel/keys/maxbytes ===
+=== /proc/sys/kernel/keys/maxkeys ===
+=== /proc/sys/kernel/keys/root_maxbytes ===
+=== /proc/sys/kernel/keys/root_maxkeys ===
+=== /proc/sys/kernel/kptr_restrict ===
+=== /proc/sys/kernel/max_lock_depth ===
+=== /proc/sys/kernel/max_rcu_stall_to_panic ===
+=== /proc/sys/kernel/modprobe ===
+=== /proc/sys/kernel/modules_disabled ===
+=== /proc/sys/kernel/ngroups_max ===
+=== /proc/sys/kernel/nmi_watchdog ===
+=== /proc/sys/kernel/oops_all_cpu_backtrace ===
+=== /proc/sys/kernel/oops_limit ===
+=== /proc/sys/kernel/osrelease ===
+=== /proc/sys/kernel/ostype ===
+=== /proc/sys/kernel/overflowgid ===
+=== /proc/sys/kernel/overflowuid ===
+=== /proc/sys/kernel/panic ===
+=== /proc/sys/kernel/panic_on_oops ===
+=== /proc/sys/kernel/panic_on_rcu_stall ===
+=== /proc/sys/kernel/panic_on_warn ===
+=== /proc/sys/kernel/panic_print ===
+=== /proc/sys/kernel/perf_cpu_time_max_percent ===
+25
+=== /proc/sys/kernel/perf_event_max_contexts_per_stack ===
+=== /proc/sys/kernel/perf_event_max_sample_rate ===
+100000
+=== /proc/sys/kernel/perf_event_max_stack ===
+=== /proc/sys/kernel/perf_event_mlock_kb ===
+516
+=== /proc/sys/kernel/perf_event_paranoid ===
+-1
+=== /proc/sys/kernel/perf_user_access ===
+=== /proc/sys/kernel/pid_max ===
+=== /proc/sys/kernel/poweroff_cmd ===
+=== /proc/sys/kernel/print-fatal-signals ===
+=== /proc/sys/kernel/printk ===
+=== /proc/sys/kernel/printk_delay ===
+=== /proc/sys/kernel/printk_devkmsg ===
+=== /proc/sys/kernel/printk_ratelimit ===
+=== /proc/sys/kernel/printk_ratelimit_burst ===
+=== /proc/sys/kernel/pty/max ===
+=== /proc/sys/kernel/pty/nr ===
+=== /proc/sys/kernel/pty/reserve ===
+=== /proc/sys/kernel/random/boot_id ===
+9c3a5a2e-e7da-4e98-ab30-1c733789b36a
+=== /proc/sys/kernel/random/entropy_avail ===
+256
+=== /proc/sys/kernel/random/poolsize ===
+256
+=== /proc/sys/kernel/random/urandom_min_reseed_secs ===
+60
+=== /proc/sys/kernel/random/uuid ===
+e67f2331-1675-432e-bdee-091b97123eba
+=== /proc/sys/kernel/random/write_wakeup_threshold ===
+256
+=== /proc/sys/kernel/randomize_va_space ===
+=== /proc/sys/kernel/real-root-dev ===
+=== /proc/sys/kernel/sched_child_runs_first ===
+=== /proc/sys/kernel/sched_deadline_period_max_us ===
+=== /proc/sys/kernel/sched_deadline_period_min_us ===
+=== /proc/sys/kernel/sched_energy_aware ===
+=== /proc/sys/kernel/sched_pelt_multiplier ===
+=== /proc/sys/kernel/sched_rr_timeslice_ms ===
+=== /proc/sys/kernel/sched_rt_period_us ===
+=== /proc/sys/kernel/sched_rt_runtime_us ===
+=== /proc/sys/kernel/sched_schedstats ===
+=== /proc/sys/kernel/sched_util_clamp_max ===
+=== /proc/sys/kernel/sched_util_clamp_min ===
+=== /proc/sys/kernel/sched_util_clamp_min_rt_default ===
+=== /proc/sys/kernel/seccomp/actions_avail ===
+=== /proc/sys/kernel/seccomp/actions_logged ===
+=== /proc/sys/kernel/soft_watchdog ===
+=== /proc/sys/kernel/softlockup_all_cpu_backtrace ===
+=== /proc/sys/kernel/softlockup_panic ===
+=== /proc/sys/kernel/sysctl_writes_strict ===
+=== /proc/sys/kernel/sysrq ===
+=== /proc/sys/kernel/tainted ===
+=== /proc/sys/kernel/task_delayacct ===
+=== /proc/sys/kernel/threads-max ===
+=== /proc/sys/kernel/timer_migration ===
+=== /proc/sys/kernel/traceoff_on_warning ===
+=== /proc/sys/kernel/tracepoint_printk ===
+=== /proc/sys/kernel/unprivileged_bpf_disabled ===
+=== /proc/sys/kernel/version ===
+=== /proc/sys/kernel/warn_limit ===
+=== /proc/sys/kernel/watchdog ===
+=== /proc/sys/kernel/watchdog_cpumask ===
+=== /proc/sys/kernel/watchdog_thresh ===
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/sys/vm (parámetros VM)"
+[?2004l>>> /proc/sys/vm (parámetros VM)
+[?2004h$ find /proc/sys/vm -type f -exec echo "=== {} ===" \; -exec cat {} \; 2>/dev/null
+[?2004l=== /proc/sys/vm/admin_reserve_kbytes ===
+=== /proc/sys/vm/compact_memory ===
+=== /proc/sys/vm/compact_unevictable_allowed ===
+=== /proc/sys/vm/compaction_proactiveness ===
+=== /proc/sys/vm/dirty_background_bytes ===
+=== /proc/sys/vm/dirty_background_ratio ===
+=== /proc/sys/vm/dirty_bytes ===
+=== /proc/sys/vm/dirty_expire_centisecs ===
+=== /proc/sys/vm/dirty_ratio ===
+=== /proc/sys/vm/dirty_writeback_centisecs ===
+=== /proc/sys/vm/dirtytime_expire_seconds ===
+=== /proc/sys/vm/drop_caches ===
+=== /proc/sys/vm/extfrag_threshold ===
+=== /proc/sys/vm/laptop_mode ===
+=== /proc/sys/vm/legacy_va_layout ===
+=== /proc/sys/vm/lowmem_reserve_ratio ===
+=== /proc/sys/vm/max_map_count ===
+=== /proc/sys/vm/min_free_kbytes ===
+=== /proc/sys/vm/mmap_min_addr ===
+=== /proc/sys/vm/mmap_rnd_bits ===
+=== /proc/sys/vm/mmap_rnd_compat_bits ===
+=== /proc/sys/vm/oom_dump_tasks ===
+=== /proc/sys/vm/oom_kill_allocating_task ===
+=== /proc/sys/vm/overcommit_kbytes ===
+=== /proc/sys/vm/overcommit_memory ===
+=== /proc/sys/vm/overcommit_ratio ===
+=== /proc/sys/vm/page-cluster ===
+=== /proc/sys/vm/page_lock_unfairness ===
+=== /proc/sys/vm/panic_on_oom ===
+=== /proc/sys/vm/percpu_pagelist_high_fraction ===
+=== /proc/sys/vm/stat_interval ===
+=== /proc/sys/vm/stat_refresh ===
+=== /proc/sys/vm/swappiness ===
+=== /proc/sys/vm/unprivileged_userfaultfd ===
+=== /proc/sys/vm/user_reserve_kbytes ===
+=== /proc/sys/vm/vfs_cache_pressure ===
+=== /proc/sys/vm/watermark_boost_factor ===
+=== /proc/sys/vm/watermark_scale_factor ===
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 6. HARDWARE - REGISTROS Y TEMPERATURAS
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/cpuinfo completo"
+[?2004l>>> /proc/cpuinfo completo
+[?2004h$ cat /proc/cpuinfo
+[?2004lprocessor	: 0
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 1
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 2
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 3
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 4
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 5
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x1
+CPU part	: 0xd05
+CPU revision	: 0
+
+processor	: 6
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x3
+CPU part	: 0xd0a
+CPU revision	: 1
+
+processor	: 7
+BogoMIPS	: 26.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x3
+CPU part	: 0xd0a
+CPU revision	: 1
+
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/hardware (info específica)"
+[?2004l>>> /proc/hardware (info específica)
+[?2004h$ cat /proc/hardware 2>/dev/null || echo "No /proc/hardware"
+[?2004lNo /proc/hardware
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/device-tree (árbol de dispositivos si existe)"
+[?2004l>>> /proc/device-tree (árbol de dispositivos si existe)
+[?2004h$ ls -la /proc/device-tree/ 2>/dev/null || echo "No device-tree"
+[?2004lNo device-tree
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /sys/class/thermal (todas las zonas térmicas)"
+[?2004l>>> /sys/class/thermal (todas las zonas térmicas)
+[?2004h$ find /sys/class/thermal -type f -name "temp" -exec echo "=== {} ===" \; -exec cat {} \; 2>/dev/null
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /sys/class/power_supply (estado de batería)"
+[?2004l>>> /sys/class/power_supply (estado de batería)
+[?2004h$ find /sys/class/power_supply -type f -exec echo "=== {} ===" \; -exec cat {} \; 2>/dev/null
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /sys/class/block (dispositivos de bloque)"
+[?2004l>>> /sys/class/block (dispositivos de bloque)
+[?2004h$ ls -la /sys/class/block/ 2>/dev/null
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/bus/input/devices (dispositivos de entrada)"
+[?2004l>>> /proc/bus/input/devices (dispositivos de entrada)
+[?2004h$ cat /proc/bus/input/devices 2>/dev/null
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/asound (tarjetas de sonido)"
+[?2004l>>> /proc/asound (tarjetas de sonido)
+[?2004h$ ls -la /proc/asound/ 2>/dev/null && cat /proc/asound/cards 2>/dev/null
+[?2004l[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 7. MÓDULOS Y DRIVERS
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/modules (módulos del kernel cargados)"
+[?2004l>>> /proc/modules (módulos del kernel cargados)
+[?2004h$ cat /proc/modules
+[?2004lcat: /proc/modules: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/kallsyms (símbolos del kernel - si accesible)"
+[?2004l>>> /proc/kallsyms (símbolos del kernel - si accesible)
+[?2004h$ cat /proc/kallsyms 2>/dev/null | head -1000 || echo "No kallsyms access"
+[?2004l[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/iomem (mapa de memoria E/S)"
+[?2004l>>> /proc/iomem (mapa de memoria E/S)
+[?2004h$ cat /proc/iomem
+[?2004lcat: /proc/iomem: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/ioports (puertos E/S)"
+[?2004l>>> /proc/ioports (puertos E/S)
+[?2004h$ cat /proc/ioports 2>/dev/null || echo "No ioports"
+[?2004lNo ioports
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/interrupts (interrupciones)"
+[?2004l>>> /proc/interrupts (interrupciones)
+[?2004h$ cat /proc/interrupts
+[?2004lcat: /proc/interrupts: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> /proc/softirqs (softirqs)"
+[?2004l>>> /proc/softirqs (softirqs)
+[?2004h$ cat /proc/softirqs
+[?2004lcat: /proc/softirqs: Permission denied
+[?2004h$ 
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ # 8. DIRECTORIOS Y ARCHIVOS - ANÁLISIS FORENSE COMPLETO
+[?2004l[?2004h$ #═══════════════════════════════════════════════════════════════════════════════
+[?2004l[?2004h$ echo ""
+[?2004l
+[?2004h$ echo ">>> TODOS los archivos con timestamps de acceso (atime)"
+[?2004l>>> TODOS los archivos con timestamps de acceso (atime)
+[?2004h$ find ~ -type f -exec stat -c "%n|%x|%y|%z|%s|%U|%G|%a" {} \; 2>/dev/null | head -500
+[?2004l/data/data/com.termux/files/home/.termux/termux.properties|2026-02-11 04:27:54.550053071 -0600|2026-02-11 04:27:54.550053071 -0600|2026-02-11 04:27:54.550053071 -0600|6037|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/0:|2026-02-13 19:24:44.478770022 -0600|2026-02-13 19:24:44.478770022 -0600|2026-02-13 19:24:44.478770022 -0600|0|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/package.json|2026-02-14 05:55:22.291824875 -0600|2026-02-14 09:13:10.899825582 -0600|2026-02-14 09:13:10.899825582 -0600|81|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/isabel_omega_core.js|2026-02-14 05:55:37.803824876 -0600|2026-02-14 05:55:37.823824876 -0600|2026-02-14 05:55:37.823824876 -0600|2232|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/ISABEL_CONFIRMED.log|2026-02-14 05:55:38.263824876 -0600|2026-02-14 05:55:38.263824876 -0600|2026-02-14 05:55:38.263824876 -0600|170|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/description|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|73|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/commit-msg.sample|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|927|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/fsmonitor-watchman.sample|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|4753|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/post-update.sample|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.511825241 -0600|220|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-applypatch.sample|2026-02-14 07:37:40.511825241 -0600|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|455|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-commit.sample|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|1680|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-merge-commit.sample|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|447|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-push.sample|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|1405|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-rebase.sample|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.515825241 -0600|4956|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/pre-receive.sample|2026-02-14 07:37:40.515825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|575|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/prepare-commit-msg.sample|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|1604|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/push-to-checkout.sample|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2814|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/sendemail-validate.sample|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2339|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/update.sample|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|3681|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/hooks/applypatch-msg.sample|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|509|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/info/exclude|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|2026-02-14 07:37:40.519825241 -0600|240|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/objects/pack/pack-5a196a780304e298277a2203acfd9219d0abb41a.pack|2026-02-14 07:37:41.987825241 -0600|2026-02-14 07:39:07.351825246 -0600|2026-02-14 10:13:47.987825799 -0600|308733801|u0_a374|u0_a374|400
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/objects/pack/pack-5a196a780304e298277a2203acfd9219d0abb41a.rev|2026-02-14 07:39:07.671825246 -0600|2026-02-14 07:39:07.679825246 -0600|2026-02-14 10:13:49.283825799 -0600|320296|u0_a374|u0_a374|400
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/objects/pack/pack-5a196a780304e298277a2203acfd9219d0abb41a.idx|2026-02-14 07:39:07.431825246 -0600|2026-02-14 07:39:07.491825246 -0600|2026-02-14 10:13:49.291825799 -0600|2242780|u0_a374|u0_a374|400
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/config|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|266|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/HEAD|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|23|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/refs/heads/master|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|41|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/refs/remotes/origin/HEAD|2026-02-14 07:39:07.919825246 -0600|2026-02-14 07:39:07.919825246 -0600|2026-02-14 07:39:07.923825246 -0600|32|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/logs/refs/remotes/origin/HEAD|2026-02-14 07:39:07.919825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|188|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/logs/refs/heads/master|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|188|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/logs/HEAD|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|2026-02-14 07:39:07.923825246 -0600|188|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/FETCH_HEAD|2026-02-14 07:39:32.655825247 -0600|2026-02-14 07:39:34.011825247 -0600|2026-02-14 07:39:34.011825247 -0600|68116|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/packed-refs|2026-02-14 07:39:07.883825246 -0600|2026-02-14 07:39:07.907825246 -0600|2026-02-14 07:39:07.907825246 -0600|364709|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/index|2026-02-14 07:39:07.927825246 -0600|2026-02-14 07:39:09.439825246 -0600|2026-02-14 07:39:09.439825246 -0600|254553|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.git/ORIG_HEAD|2026-02-14 07:39:34.111825247 -0600|2026-02-14 07:39:34.111825247 -0600|2026-02-14 07:39:34.111825247 -0600|41|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.clang-format|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|4961|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.clang-tidy|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|931|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/cann.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|4839|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/cpu.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2113|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/cuda-new.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2633|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/cuda.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2599|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/intel.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2469|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/llama-cli-cann.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2394|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/llama-cpp-cuda.srpm.spec|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2724|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/llama-cpp.srpm.spec|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.939825246 -0600|2781|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/musa.Dockerfile|2026-02-14 07:39:07.939825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2632|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/apps.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|434|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/devshells.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1451|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/docker.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|850|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/jetson-support.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1080|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/nixpkgs-instances.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1685|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/package-gguf-py.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|691|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/package.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|7263|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/python-scripts.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1300|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/scope.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|900|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/nix/sif.nix|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|729|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/rocm.Dockerfile|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|3094|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/s390x.Dockerfile|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|3821|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/tools.sh|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2467|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.devops/vulkan.Dockerfile|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2292|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.dockerignore|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|237|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.ecrc|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|97|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.editorconfig|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1372|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.flake8|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|565|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.gemini/settings.json|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|35|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/010-bug-compilation.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|3206|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/011-bug-results.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|4377|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/019-bug-misc.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|3624|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/020-enhancement.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2406|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/030-research.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1731|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/040-refactor.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|1223|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/ISSUE_TEMPLATE/config.yml|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|2026-02-14 07:39:07.943825246 -0600|521|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/get-tag-name/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|692|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/install-exe/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|1126|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/linux-setup-spacemit/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|555|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/linux-setup-vulkan/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|498|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/unarchive-tar/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|693|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/windows-setup-cuda/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|12074|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/actions/windows-setup-rocm/action.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|406|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/labeler.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2692|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/pull_request_template.md|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|140|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/bench.yml.disabled|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|10473|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/build-cache.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2428|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/build-cmake-pkg.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|1776|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/build-linux-cross.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|13091|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/build.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|69251|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/check-vendor.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|1224|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/close-issue.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.947825246 -0600|945|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/copilot-setup-steps.yml|2026-02-14 07:39:07.947825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2221|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/docker.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|10882|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/editorconfig.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|643|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/gguf-publish.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|1230|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/labeler.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|352|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/pre-tokenizer-hashes.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|1606|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/python-check-requirements.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|914|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/python-lint.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|754|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/python-type-check.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|982|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/release.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|35144|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/server-metal.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2240|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/server-webui.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|3208|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/server.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|4762|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/update-ops-docs.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|1351|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.github/workflows/winget.yml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|1556|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.gitignore|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|1631|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.gitmodules|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|0|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/.pre-commit-config.yaml|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|447|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/AGENTS.md|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.951825246 -0600|4453|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/AUTHORS|2026-02-14 07:39:07.951825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|65818|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/CLAUDE.md|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|106|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/CMakeLists.txt|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|9006|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/CMakePresets.json|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|4570|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/CODEOWNERS|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|5819|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/CONTRIBUTING.md|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|10713|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/LICENSE|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|1078|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/Makefile|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|257|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/README.md|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|29967|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/SECURITY.md|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.955825246 -0600|6707|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/dgx-spark/aime25_openai__gpt-oss-120b-high_temp1.0_20251109_094547.html|2026-02-14 07:39:07.955825246 -0600|2026-02-14 07:39:07.963825246 -0600|2026-02-14 07:39:07.963825246 -0600|775224|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/dgx-spark/aime25_openai__gpt-oss-120b-high_temp1.0_20251109_094547.json|2026-02-14 07:39:07.963825246 -0600|2026-02-14 07:39:07.963825246 -0600|2026-02-14 07:39:07.963825246 -0600|120|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/dgx-spark/aime25_openai__gpt-oss-120b-high_temp1.0_20251109_094547_allresults.json|2026-02-14 07:39:07.963825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|1613851|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/dgx-spark/dgx-spark.md|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|26216|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/dgx-spark/run-aime-120b-t8-x8-high.log|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|17072|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/benches/mac-m2-ultra/mac-m2-ultra.md|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|24641|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/build-xcframework.sh|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|21646|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ci/README-MUSA.md|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|1052|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ci/README.md|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|1297|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ci/run.sh|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|2026-02-14 07:39:07.979825246 -0600|27848|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/arm64-apple-clang.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|555|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/arm64-windows-llvm.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|592|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/build-info.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|1319|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/common.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2044|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/download-models.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|505|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/git-vars.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|717|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/license.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|1445|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/llama-config.cmake.in|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|979|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/llama.pc.in|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|311|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/riscv64-spacemit-linux-gnu-gcc.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|1357|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/cmake/x64-windows-llvm.cmake|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|139|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/CMakeLists.txt|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|4753|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/arg.cpp|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|2026-02-14 07:39:07.983825246 -0600|171666|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/arg.h|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|5288|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/base64.hpp|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|12878|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/build-info.cpp.in|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|198|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-parser-xml-toolcall.cpp|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|43399|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-parser-xml-toolcall.h|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2238|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-parser.cpp|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|65871|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-parser.h|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|5002|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-peg-parser.cpp|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|4175|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat-peg-parser.h|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.987825246 -0600|5033|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat.cpp|2026-02-14 07:39:07.987825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|147157|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/chat.h|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|10389|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/common.cpp|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|60962|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/common.h|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|38917|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/console.cpp|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|40520|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/console.h|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|953|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/debug.cpp|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|5849|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/debug.h|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.991825246 -0600|1936|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/download.cpp|2026-02-14 07:39:07.991825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|29619|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/download.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|3148|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/http.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2412|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/README.md|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|4188|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/caps.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|8944|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/caps.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|692|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/lexer.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|12850|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/lexer.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|5354|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/parser.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|22558|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/parser.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|533|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/runtime.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|35148|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/runtime.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|20787|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/string.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|5399|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/string.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|1763|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/utils.h|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.995825246 -0600|5154|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/value.cpp|2026-02-14 07:39:07.995825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|56525|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/jinja/value.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|29628|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/json-partial.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|15950|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/json-partial.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|1816|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/json-schema-to-grammar.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|48673|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/json-schema-to-grammar.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|1434|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/llguidance.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|8702|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/log.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|11499|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/log.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|5274|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-cache.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|11652|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-cache.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|4147|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-map.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|19948|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-map.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|4870|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-mod.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|1110|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/ngram-mod.h|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:07.999825246 -0600|728|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/peg-parser.cpp|2026-02-14 07:39:07.999825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|65978|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/peg-parser.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|16915|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/preset.cpp|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|16468|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/preset.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2825|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/regex-partial.cpp|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|8350|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/regex-partial.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|1507|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/sampling.cpp|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|27583|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/sampling.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|5275|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/speculative.cpp|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|38694|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/speculative.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|1520|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/unicode.cpp|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2495|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/common/unicode.h|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.003825246 -0600|790|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/convert_hf_to_gguf.py|2026-02-14 07:39:08.003825246 -0600|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|569394|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/convert_hf_to_gguf_update.py|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|25759|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/convert_llama_ggml_to_gguf.py|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|19106|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/convert_lora_to_gguf.py|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|20603|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/android.md|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.011825246 -0600|6082|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/android/imported-into-android-studio.jpg|2026-02-14 07:39:08.011825246 -0600|2026-02-14 07:39:08.015825246 -0600|2026-02-14 07:39:08.015825246 -0600|490930|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/BLIS.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|1657|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/CANN.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|14775|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/CUDA-FEDORA.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|10557|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/OPENCL.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|10267|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/SYCL.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|31036|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/VirtGPU.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|6026|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/VirtGPU/configuration.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|6820|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/VirtGPU/development.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|6127|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/ZenDNN.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|10942|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/snapdragon/CMakeUserPresets.json|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|3047|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/snapdragon/README.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|13337|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/snapdragon/developer.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.019825246 -0600|6478|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/snapdragon/windows.md|2026-02-14 07:39:08.019825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|5681|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/backend/zDNN.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2301|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/build-riscv64-spacemit.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|4119|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/build-s390x.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|10993|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/build.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|35472|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/HOWTO-add-model.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|5615|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/debugging-tests.md|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.023825246 -0600|3179|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/llama-star/idea-arch.key|2026-02-14 07:39:08.023825246 -0600|2026-02-14 07:39:08.027825246 -0600|2026-02-14 07:39:08.027825246 -0600|488591|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/llama-star/idea-arch.pdf|2026-02-14 07:39:08.027825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|42334|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/parsing.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|10584|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/development/token_generation_performance_tips.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2302|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/docker.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|8654|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/function-calling.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|20961|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/install.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1160|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/llguidance.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|3783|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|3964|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/MobileVLM.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|18531|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/gemma3.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1153|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/glmedge.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1518|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/granitevision.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|6355|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/llava.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|5148|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmo2.6.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1814|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmo4.0.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1646|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmv2.5.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1795|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmv2.6.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1680|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmv4.0.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1646|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/multimodal/minicpmv4.5.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|1678|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops.md|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|2026-02-14 07:39:08.031825246 -0600|11542|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/BLAS.csv|2026-02-14 07:39:08.035825246 -0600|2026-02-14 07:39:08.055825246 -0600|2026-02-14 07:39:08.055825246 -0600|3096121|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/CANN.csv|2026-02-14 07:39:08.055825246 -0600|2026-02-14 07:39:08.079825246 -0600|2026-02-14 07:39:08.079825246 -0600|3120164|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/CPU.csv|2026-02-14 07:39:08.079825246 -0600|2026-02-14 07:39:08.107825246 -0600|2026-02-14 07:39:08.107825246 -0600|3066055|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/CUDA.csv|2026-02-14 07:39:08.111825246 -0600|2026-02-14 07:39:08.119825246 -0600|2026-02-14 07:39:08.119825246 -0600|3118129|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/Metal.csv|2026-02-14 07:39:08.119825246 -0600|2026-02-14 07:39:08.143825246 -0600|2026-02-14 07:39:08.143825246 -0600|3140097|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/OpenCL.csv|2026-02-14 07:39:08.143825246 -0600|2026-02-14 07:39:08.159825246 -0600|2026-02-14 07:39:08.159825246 -0600|3167812|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/SYCL.csv|2026-02-14 07:39:08.159825246 -0600|2026-02-14 07:39:08.175825246 -0600|2026-02-14 07:39:08.175825246 -0600|3126039|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/Vulkan.csv|2026-02-14 07:39:08.179825246 -0600|2026-02-14 07:39:08.187825246 -0600|2026-02-14 07:39:08.187825246 -0600|3191247|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/WebGPU.csv|2026-02-14 07:39:08.187825246 -0600|2026-02-14 07:39:08.199825246 -0600|2026-02-14 07:39:08.199825246 -0600|3339757|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/ZenDNN.csv|2026-02-14 07:39:08.199825246 -0600|2026-02-14 07:39:08.215825246 -0600|2026-02-14 07:39:08.215825246 -0600|3157872|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/ops/zDNN.csv|2026-02-14 07:39:08.215825246 -0600|2026-02-14 07:39:08.239825246 -0600|2026-02-14 07:39:08.239825246 -0600|3090387|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/preset.md|2026-02-14 07:39:08.239825246 -0600|2026-02-14 07:39:08.239825246 -0600|2026-02-14 07:39:08.239825246 -0600|2849|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/docs/speculative.md|2026-02-14 07:39:08.239825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|8482|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/CMakeLists.txt|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|1043|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched.swift/.gitignore|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|173|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched.swift/Makefile|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|230|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched.swift/Package.swift|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|766|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched.swift/README.md|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|113|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched.swift/Sources/main.swift|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|7460|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched/CMakeLists.txt|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|233|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched/README.md|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|1435|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/batched/batched.cpp|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|8072|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/convert-llama2c-to-ggml/CMakeLists.txt|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|265|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/convert-llama2c-to-ggml/README.md|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|1475|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|35380|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/convert_legacy_llama.py|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|60996|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/debug/CMakeLists.txt|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|229|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/debug/README.md|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.243825246 -0600|2087|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/debug/debug.cpp|2026-02-14 07:39:08.243825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|8378|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/deprecation-warning/README.md|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|1681|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/deprecation-warning/deprecation-warning.cpp|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|1175|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/diffusion/CMakeLists.txt|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|245|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/diffusion/README.md|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2235|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/diffusion/diffusion-cli.cpp|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|28299|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/embedding/CMakeLists.txt|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|237|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/embedding/README.md|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2311|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/embedding/embedding.cpp|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|15671|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/eval-callback/CMakeLists.txt|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|1314|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/eval-callback/README.md|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|4724|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/eval-callback/eval-callback.cpp|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|1947|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gen-docs/CMakeLists.txt|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|235|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gen-docs/gen-docs.cpp|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|4522|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/CMakeLists.txt|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|728|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/README.md|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|10662|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/rotate-bits/package.json|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|255|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/rotate-bits/rotate-bits.h|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|1017|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha1/package.json|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|200|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha1/sha1.c|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|2026-02-14 07:39:08.247825246 -0600|7623|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha1/sha1.h|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|717|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha256/package.json|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|283|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha256/sha256.c|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|5282|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/sha256/sha256.h|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|549|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/xxhash/clib.json|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|255|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/xxhash/xxhash.c|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|1855|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/deps/xxhash/xxhash.h|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|264750|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf-hash/gguf-hash.cpp|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|23956|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf/CMakeLists.txt|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.251825246 -0600|219|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/gguf/gguf.cpp|2026-02-14 07:39:08.251825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|8704|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/idle/CMakeLists.txt|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|227|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/idle/README.md|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|75|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/idle/idle.cpp|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|3111|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/json_schema_pydantic_example.py|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|3214|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/json_schema_to_grammar.py|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|34940|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/.gitignore|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|431|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/.gitignore|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|7|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/build.gradle.kts|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|1426|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/proguard-rules.pro|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|938|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/AndroidManifest.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|914|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/java/com/example/llama/MainActivity.kt|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|10113|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/java/com/example/llama/MessageAdapter.kt|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|1763|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/bg_assistant_message.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|178|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/bg_user_message.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|178|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/ic_launcher_background.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|5606|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/ic_launcher_foreground.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|1703|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/outline_folder_open_24.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|453|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/drawable/outline_send_24.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.255825246 -0600|466|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/layout/activity_main.xml|2026-02-14 07:39:08.255825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|3040|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/layout/item_message_assistant.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|606|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/layout/item_message_user.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|599|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-anydpi/ic_launcher.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|344|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-anydpi/ic_launcher_round.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|344|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-hdpi/ic_launcher.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|1404|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2898|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-mdpi/ic_launcher.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|982|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|1772|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|1900|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|3918|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2884|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|5914|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|3844|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|7778|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/values/colors.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|379|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/values/strings.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|83|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/values/themes.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|365|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/xml/backup_rules.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|479|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/app/src/main/res/xml/data_extraction_rules.xml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|552|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/build.gradle.kts|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|281|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/gradle.properties|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|1394|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/gradle/libs.versions.toml|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.259825246 -0600|1704|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/gradle/wrapper/gradle-wrapper.jar|2026-02-14 07:39:08.259825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|59203|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/gradle/wrapper/gradle-wrapper.properties|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|233|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/gradlew|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|5766|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/.gitignore|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|7|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/build.gradle.kts|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|1965|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/consumer-rules.pro|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|176|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/proguard-rules.pro|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|751|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/androidTest/java/android/llama/cpp/ExampleInstrumentedTest.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|667|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/AndroidManifest.xml|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|122|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/cpp/CMakeLists.txt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|1652|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/cpp/ai_chat.cpp|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|19654|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/cpp/logging.h|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2071|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/AiChat.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|333|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/InferenceEngine.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2368|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/gguf/FileType.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2159|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/gguf/GgufMetadata.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|3890|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/gguf/GgufMetadataReader.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.263825246 -0600|2779|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/InferenceEngineImpl.kt|2026-02-14 07:39:08.263825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|12079|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/main/java/com/arm/aichat/internal/gguf/GgufMetadataReaderImpl.kt|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|28517|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/lib/src/test/java/android/llama/cpp/ExampleUnitTest.kt|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|342|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.android/settings.gradle.kts|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|341|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/.gitignore|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|24|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/README.md|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|1168|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.cpp.swift/LibLlama.swift|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|11582|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui.xcodeproj/project.pbxproj|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|19175|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui.xcodeproj/project.xcworkspace/contents.xcworkspacedata|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|135|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|244|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/Assets.xcassets/AppIcon.appiconset/Contents.json|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|177|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/Assets.xcassets/Contents.json|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|63|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/Models/LlamaState.swift|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|7159|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/Resources/models/.gitignore|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|0|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/UI/ContentView.swift|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.267825246 -0600|5314|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/UI/DownloadButton.swift|2026-02-14 07:39:08.267825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|4514|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/UI/InputButton.swift|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|4857|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/UI/LoadCustomButton.swift|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|1323|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.swiftui/llama.swiftui/llama_swiftuiApp.swift|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|146|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/llama.vim|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|26261|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookahead/CMakeLists.txt|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|237|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookahead/README.md|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|393|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookahead/lookahead.cpp|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|16089|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/CMakeLists.txt|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|965|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/README.md|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|485|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/lookup-create.cpp|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|1100|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/lookup-merge.cpp|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|1383|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/lookup-stats.cpp|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|5664|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/lookup/lookup.cpp|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|8052|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/.gitignore|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|21|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/Makefile|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|8748|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/README.md|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|15755|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/requirements.txt|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|135|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/compare-embeddings-logits.sh|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|1248|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/compare-logits.py|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.271825246 -0600|3211|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/convert-model.sh|2026-02-14 07:39:08.271825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1456|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/modelcard.template|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|185|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/run-casual-gen-embeddings-org.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|4564|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/run-converted-model-embeddings-logits.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|636|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/run-converted-model.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|822|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/causal/run-org-model.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|6263|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/embedding/compare-embeddings-logits.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2217|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/embedding/convert-model.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1076|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/embedding/modelcard.template|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1330|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/embedding/run-converted-model.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1393|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/embedding/run-original-model.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|8989|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/__init__.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|0|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/check-nmse.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|6196|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/common.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|10615|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/compare_tokens.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1975|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/create-collection-add-model.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|232|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/curl-embedding-server.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|193|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/hf-add-model-to-collection.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2425|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/hf-create-collection.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|3454|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/hf-create-model.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2630|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/hf-upload-gguf-model.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|1972|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/inspect-converted-model.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|442|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/inspect-org-model.py|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2372|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/perplexity-gen.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|987|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/perplexity-run-simple.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.275825246 -0600|770|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/perplexity-run.sh|2026-02-14 07:39:08.275825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|806|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/quantize.sh|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|1472|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/run-embedding-server.sh|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|646|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/semantic_check.py|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|10344|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/model-conversion/scripts/utils/tensor-info.py|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|4668|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/parallel/CMakeLists.txt|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|235|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/parallel/README.md|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|680|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/parallel/parallel.cpp|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|19551|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/passkey/CMakeLists.txt|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|233|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/passkey/README.md|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|394|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/passkey/passkey.cpp|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|8278|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/pydantic_models_to_grammar.py|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|56187|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/pydantic_models_to_grammar_examples.py|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|13719|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/reason-act.sh|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|363|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/regex_to_grammar.py|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|431|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/retrieval/CMakeLists.txt|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|237|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/retrieval/README.md|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2123|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/retrieval/retrieval.cpp|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|10340|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/save-load-state/CMakeLists.txt|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.279825246 -0600|249|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/save-load-state/save-load-state.cpp|2026-02-14 07:39:08.279825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|8131|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/server-llama2-13B.sh|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|798|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/server_embd.py|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|969|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-chat/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|234|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-chat/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|260|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-chat/simple-chat.cpp|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|7139|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-cmake-pkg/.gitignore|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|387|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-cmake-pkg/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|381|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple-cmake-pkg/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|1246|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|224|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|912|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/simple/simple.cpp|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|6724|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative-simple/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|255|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative-simple/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|422|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative-simple/speculative-simple.cpp|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|8800|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|241|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|282|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/speculative/speculative.cpp|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|25484|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/CMakeLists.txt|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|335|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/README.md|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|1461|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/build.sh|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|641|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/ls-sycl-device.cpp|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|195|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/run-llama2.sh|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|1121|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/test.sh|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|4246|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/win-build-sycl.bat|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.283825246 -0600|841|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/win-run-llama2.bat|2026-02-14 07:39:08.283825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|471|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/sycl/win-test.bat|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|471|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/training/CMakeLists.txt|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|235|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/training/README.md|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|911|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/training/finetune.cpp|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|3297|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/examples/ts-type-to-grammar.sh|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|928|u0_a374|u0_a374|700
+/data/data/com.termux/files/home/isabel_project/llama.cpp/flake.lock|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|1556|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/flake.nix|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|7243|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/.gitignore|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|56|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/CMakeLists.txt|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|20872|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/cmake/GitVars.cmake|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|717|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/cmake/common.cmake|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2125|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/cmake/ggml-config.cmake.in|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|6914|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-alloc.h|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|3624|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-backend.h|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|21053|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-blas.h|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.287825246 -0600|586|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-cann.h|2026-02-14 07:39:08.287825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|4553|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-cpp.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|1652|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-cpu.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|7696|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-cuda.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|1585|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-hexagon.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|351|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-metal.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2141|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-opencl.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|581|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-opt.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|14039|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-rpc.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|1056|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-sycl.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|1763|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-virtgpu.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|194|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-vulkan.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|952|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-webgpu.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|328|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-zdnn.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|292|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml-zendnn.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|498|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/ggml.h|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|2026-02-14 07:39:08.291825246 -0600|103336|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/include/gguf.h|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|10224|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/src/CMakeLists.txt|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|19008|u0_a374|u0_a374|600
+/data/data/com.termux/files/home/isabel_project/llama.cpp/ggml/src/ggml-alloc.c|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|2026-02-14 07:39:08.295825246 -0600|47765|u0_a374|u0_a374|600
